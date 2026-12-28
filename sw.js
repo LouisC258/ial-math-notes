@@ -1,4 +1,4 @@
-const CACHE_NAME = 'edexcel-ial-math-notes-v6';
+const CACHE_NAME = 'edexcel-ial-math-notes-v7';
 
 const APP_SHELL_ASSETS = [
   './',

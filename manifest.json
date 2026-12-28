@@ -1,6 +1,6 @@
 {
-  "name": "Edexcel International Advanced Level Mathematics — Built by Louis Chu",
-  "short_name": "Louis Chu Maths",
+  "name": "ProMath - Louis Chu",
+  "short_name": "ProMath - Louis Chu",
   "description": "Interactive Mathematics study notes, worked examples, and active recall question bank covering Further Pure Mathematics 2, Further Pure Mathematics 3, Mechanics 2, and Decision Mathematics 1. Built by Louis Chu — Your Professional Maths & Science Coach.",
   "start_url": "./index.html",
   "scope": "./",
