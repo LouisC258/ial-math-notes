@@ -1,0 +1,20 @@
+{
+  "name": "Edexcel International Advanced Level Mathematics Interactive Notes and Question Bank",
+  "short_name": "Edexcel Mathematics Notes",
+  "description": "Interactive Mathematics study notes, worked examples, and active recall question bank covering Further Pure Mathematics 2, Further Pure Mathematics 3, Mechanics 2, and Decision Mathematics 1.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e3a8a",
+  "categories": ["education", "books", "productivity"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,2491 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Edexcel International Advanced Level Mathematics — Interactive Notes and Question Bank</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif']
+          },
+          colors: {
+            academic: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    html.dark {
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* KaTeX Overflow & Readability on Mobile/iPad */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.45rem 0.25rem;
+      margin: 0.5rem 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .katex {
+      font-size: 1.04em;
+    }
+
+    /* Diagram Container: Always clean high-contrast academic paper canvas */
+    .diagram-canvas {
+      background-color: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      overflow-x: auto;
+    }
+    .diagram-canvas svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Standardized Decision Mathematics / Algorithm HTML Tables */
+    .math-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 0.75rem;
+      border: 1px solid #cbd5e1;
+      margin: 0.85rem 0;
+    }
+    .dark .math-table-wrap {
+      border-color: #334155;
+    }
+    .math-table-wrap table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    .math-table-wrap th {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-weight: 600;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 2px solid #cbd5e1;
+      border-right: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    .dark .math-table-wrap th {
+      background-color: #1e293b;
+      color: #f1f5f9;
+      border-bottom-color: #475569;
+      border-right-color: #334155;
+    }
+    .math-table-wrap td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+    }
+    .dark .math-table-wrap td {
+      border-bottom-color: #1e293b;
+      border-right-color: #1e293b;
+    }
+    .math-table-wrap tr:last-child td {
+      border-bottom: none;
+    }
+    .math-table-wrap th:last-child,
+    .math-table-wrap td:last-child {
+      border-right: none;
+    }
+    .math-table-wrap tr.pivot-row td,
+    .math-table-wrap td.pivot-cell {
+      background-color: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+    .dark .math-table-wrap tr.pivot-row td,
+    .dark .math-table-wrap td.pivot-cell {
+      background-color: rgba(37, 99, 235, 0.24);
+      color: #bfdbfe;
+    }
+
+    /* Brand Watermark Background Layer (Light Mode, Dark Mode & Print) */
+    #brandWatermarkBg {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      pointer-events: none;
+      background-image: url('./brand-logo.jpg');
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: min(500px, 68vw);
+      opacity: 0.06;
+      mix-blend-mode: multiply;
+    }
+    html.dark #brandWatermarkBg {
+      filter: invert(1);
+      opacity: 0.055;
+      mix-blend-mode: screen;
+    }
+    @media (min-width: 1024px) {
+      #brandWatermarkBg {
+        /* Center visually inside the main content pane (offset for 320px sidebar) */
+        left: 320px;
+        transition: left 0.2s ease;
+      }
+      body.sidebar-collapsed #brandWatermarkBg {
+        left: 0;
+      }
+      body.sidebar-collapsed #sidebarNav {
+        display: none;
+      }
+      body.sidebar-collapsed #contentContainer {
+        max-width: 72rem; /* 1152px full-width teaching/iPad canvas */
+      }
+    }
+
+    /* Multi-part Question Sub-part Badges */
+    .question-subpart {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin-top: 0.6rem;
+    }
+    .subpart-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      min-width: 1.9rem;
+      padding: 0.1rem 0.45rem;
+      margin-top: 0.12rem;
+      border-radius: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background-color: #dbeafe;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+    }
+    html.dark .subpart-badge {
+      background-color: rgba(30, 58, 138, 0.45);
+      color: #bfdbfe;
+      border-color: #1d4ed8;
+    }
+
+    /* Custom Assessment Print Header (Hidden on screen, shown only during Custom Worksheet Print) */
+    .custom-assessment-header {
+      display: none;
+    }
+
+    /* Student Print Workspace (Hidden on Screen, Visible in Student Print Mode) */
+    .print-workspace {
+      display: none;
+    }
+    .print-only-header {
+      display: none;
+    }
+
+    /* =========================================================================
+       PRINT & PDF EXPORT STYLESHEET (@media print)
+       ========================================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 15mm 14mm 16mm 14mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+      }
+
+      html,
+      html.dark,
+      body,
+      .dark body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10.5pt !important;
+        line-height: 1.48 !important;
+      }
+
+      /* Hide all interactive navigation, toolbars, buttons, and search inputs */
+      .no-print,
+      aside,
+      header,
+      nav,
+      button,
+      input,
+      #mobileBackdrop {
+        display: none !important;
+      }
+
+      /* Subtle repeating brand watermark on every printed PDF page */
+      #brandWatermarkBg {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        left: 0 !important;
+        z-index: 999 !important;
+        background-image: url('./brand-logo.jpg') !important;
+        background-repeat: no-repeat !important;
+        background-position: center center !important;
+        background-size: 115mm !important;
+        filter: none !important;
+        mix-blend-mode: multiply !important;
+        opacity: 0.055 !important;
+      }
+
+      /* Full-width content layout */
+      #appLayout,
+      main,
+      #contentContainer {
+        position: relative !important;
+        z-index: 1 !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: transparent !important;
+        color: #000000 !important;
+      }
+
+      .print-only-header {
+        display: block !important;
+        border-bottom: 2px solid #000000 !important;
+        padding-bottom: 8pt !important;
+        margin-bottom: 14pt !important;
+      }
+
+      /* Force crisp transparent-tinted white backgrounds and black text across dark-mode classes */
+      .print-card,
+      .concept-card,
+      .pitfall-card,
+      .question-card,
+      .example-card,
+      .solution-step,
+      .diagram-canvas {
+        background: rgba(255, 255, 255, 0.88) !important;
+        color: #000000 !important;
+        border: 1px solid #64748b !important;
+      }
+
+      .print-card *,
+      .concept-card *,
+      .pitfall-card *,
+      .question-card *,
+      .example-card * {
+        color: #000000 !important;
+      }
+
+      /* Prevent awkward page breaks inside cards and individual derivation steps */
+      .concept-card,
+      .pitfall-card,
+      .question-card,
+      .example-card,
+      .diagram-canvas,
+      .math-table-wrap,
+      .solution-step {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      /* Allow very tall multi-step cards to break gracefully between steps if they exceed one page */
+      .example-card.allow-step-break,
+      .question-card.allow-step-break {
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+
+      h1, h2, h3, h4 {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+        color: #000000 !important;
+      }
+
+      /* Mark scheme & sub-part badges remain distinct yet printer-friendly */
+      .mark-badge,
+      .subpart-badge {
+        border: 1px solid #000000 !important;
+        background: #f1f5f9 !important;
+        color: #000000 !important;
+        font-weight: 700 !important;
+      }
+
+      /* Custom Worksheet Selection Print Mode: Hide notes/examples & unselected questions */
+      body.print-custom-worksheet #section-concepts,
+      body.print-custom-worksheet #section-pitfalls,
+      body.print-custom-worksheet #section-worked,
+      body.print-custom-worksheet #markLegendBox,
+      body.print-custom-worksheet .print-default-header,
+      body.print-custom-worksheet .question-card:not(.is-worksheet-selected) {
+        display: none !important;
+      }
+      body.print-custom-worksheet .custom-assessment-header {
+        display: block !important;
+        border: 1.5px solid #000000 !important;
+        border-radius: 6pt !important;
+        padding: 10pt 12pt !important;
+        margin-bottom: 14pt !important;
+        background: rgba(255, 255, 255, 0.92) !important;
+      }
+      body.print-custom-worksheet .question-card.is-worksheet-selected {
+        box-shadow: none !important;
+        outline: none !important;
+      }
+
+      /* Global Mode Enforcement on Print */
+      body.mode-student .practice-solution-panel,
+      body.mode-student .practice-hint-panel {
+        display: none !important;
+      }
+
+      body.mode-student .print-workspace {
+        display: block !important;
+        margin-top: 10pt !important;
+        border: 1px dashed #94a3b8 !important;
+        border-radius: 6pt !important;
+        min-height: 110pt !important;
+        padding: 8pt !important;
+        background-image: radial-gradient(#cbd5e1 0.75pt, transparent 0.75pt) !important;
+        background-size: 16pt 16pt !important;
+        break-inside: avoid !important;
+      }
+
+      body.mode-solution .practice-solution-panel {
+        display: block !important;
+      }
+
+      body.mode-solution .print-workspace {
+        display: none !important;
+      }
+
+      .katex-display {
+        overflow: visible !important;
+      }
+
+      .math-table-wrap th {
+        background: #f1f5f9 !important;
+        color: #000000 !important;
+        border: 1px solid #334155 !important;
+      }
+      .math-table-wrap td {
+        border: 1px solid #64748b !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 mode-student">
+
+  <!-- Signature Brand Watermark Background -->
+  <div id="brandWatermarkBg" aria-hidden="true"></div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobileBackdrop" class="no-print fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+  <!-- Top Application Header -->
+  <header class="no-print sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & Mobile Drawer Trigger -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          id="sidebarToggleBtn"
+          type="button"
+          class="lg:hidden inline-flex items-center justify-center px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700"
+          aria-expanded="false"
+          aria-controls="sidebarNav"
+        >
+          <span id="sidebarToggleLabel">Open Navigation Menu</span>
+        </button>
+
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img
+            src="./brand-logo.jpg"
+            alt="Louis Chu — Your Professional Maths and Science Coach"
+            class="w-10 h-10 rounded-full object-cover bg-white border border-slate-300 dark:border-slate-600 shrink-0 shadow-sm"
+          />
+          <div class="min-w-0">
+            <h1 id="appTitle" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+              Edexcel International Advanced Level Mathematics
+            </h1>
+            <p id="appSubtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate">
+              Built by Louis Chu — Your Professional Maths &amp; Science Coach
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Controls: Sidebar Collapse, Mode, Language, Theme -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Desktop / iPad Landscape Full-Width Sidebar Toggle -->
+        <button
+          id="desktopSidebarToggleBtn"
+          type="button"
+          class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+        ></button>
+
+        <!-- Global Mode Toggle -->
+        <button
+          id="globalModeBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors cursor-pointer"
+        ></button>
+
+        <!-- Language Switch -->
+        <button
+          id="langToggleBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+        ></button>
+
+        <!-- Theme Switch -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+        ></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Layout -->
+  <div id="appLayout" class="relative z-10 max-w-[1440px] mx-auto flex min-h-[calc(100vh-65px)]">
+
+    <!-- Left Navigation Sidebar -->
+    <aside
+      id="sidebarNav"
+      class="no-print fixed lg:sticky top-0 lg:top-[65px] left-0 z-50 lg:z-20 w-80 max-w-[88vw] h-screen lg:h-[calc(100vh-65px)] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out"
+    >
+      <!-- Mobile Sidebar Header -->
+      <div class="lg:hidden flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800">
+        <span id="mobileMenuHeading" class="font-bold text-slate-900 dark:text-white text-sm">Modules and Chapters</span>
+        <button
+          id="closeSidebarBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+        >
+          Close Menu
+        </button>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800">
+        <label id="searchLabel" for="searchInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">
+          Search Topics, Formulas, or Questions
+        </label>
+        <div class="relative">
+          <input
+            id="searchInput"
+            type="search"
+            class="w-full px-3.5 py-2.5 rounded-lg text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-academic-600"
+            placeholder="Enter keyword..."
+          />
+        </div>
+        <p id="searchStatus" class="mt-1.5 text-xs text-slate-500 dark:text-slate-400 hidden"></p>
+      </div>
+
+      <!-- Module Selector & Chapter List -->
+      <div class="flex-1 overflow-y-auto p-4 space-y-5">
+        <div>
+          <h2 id="modulesHeading" class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+            Mathematics Modules
+          </h2>
+          <nav id="moduleList" class="space-y-1.5" aria-label="Mathematics Modules"></nav>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+          <h2 id="chaptersHeading" class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+            Chapters in Selected Module
+          </h2>
+          <nav id="chapterList" class="space-y-1.5" aria-label="Module Chapters"></nav>
+        </div>
+      </div>
+
+      <!-- Export Panel in Sidebar Footer -->
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80 space-y-2">
+        <h2 id="exportHeading" class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+          Export and Print
+        </h2>
+        <button
+          id="exportPdfBtn"
+          type="button"
+          class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-academic-900 hover:bg-academic-800 text-white transition-colors cursor-pointer"
+        ></button>
+        <a
+          id="exportDocxStudentLink"
+          href="#"
+          download
+          class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors text-center"
+        ></a>
+        <a
+          id="exportDocxSolutionLink"
+          href="#"
+          download
+          class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold border border-academic-200 dark:border-academic-800 bg-academic-50 dark:bg-academic-900/30 text-academic-900 dark:text-academic-200 hover:bg-academic-100 dark:hover:bg-academic-900/50 transition-colors text-center"
+        ></a>
+        <div id="brandCreditSidebar" class="pt-2.5 mt-1 border-t border-slate-200 dark:border-slate-800 text-[11px] text-center text-slate-500 dark:text-slate-400 leading-snug">
+          Built by <span class="font-semibold text-academic-900 dark:text-academic-200">Louis Chu</span> — Your Professional Maths &amp; Science Coach<br />
+          <a href="mailto:admin@louischu.com" class="underline hover:text-academic-700 dark:hover:text-academic-200">admin@louischu.com</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Study Content Pane -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-10 pt-6 sm:pt-8 pb-28">
+      <div id="contentContainer" class="max-w-4xl mx-auto transition-all duration-200">
+        <!-- Dynamic Content Rendered Here -->
+        <div class="py-20 text-center text-slate-500 dark:text-slate-400">
+          Loading module data...
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Bottom-Right Action Stack (Back to Top + Formula Quick Reference) -->
+  <div class="no-print fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+    <button
+      id="backToTopBtn"
+      type="button"
+      class="hidden items-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/95 dark:bg-slate-800/95 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 shadow-lg border border-slate-300 dark:border-slate-600 transition-all cursor-pointer"
+    >
+      <span id="backToTopBtnLabel">Back to Top</span>
+    </button>
+    <button
+      id="formulaFloatingBtn"
+      type="button"
+      class="inline-flex items-center gap-2 px-4 py-3 rounded-full text-xs sm:text-sm font-bold bg-academic-900 hover:bg-academic-800 text-white shadow-lg border border-academic-700 transition-transform hover:scale-[1.02] cursor-pointer"
+    >
+      <span id="formulaFloatingBtnLabel">Open Formula Quick Reference</span>
+    </button>
+  </div>
+
+  <!-- Formula Quick Reference Modal -->
+  <div
+    id="formulaModal"
+    class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="formulaModalTitle"
+  >
+    <div class="w-full max-w-4xl max-h-[86vh] flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden">
+      <div class="px-5 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-slate-900">
+        <div>
+          <h2 id="formulaModalTitle" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            Formula Quick Reference
+          </h2>
+          <p id="formulaModalSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+        </div>
+        <button
+          id="closeFormulaModalBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
+        ></button>
+      </div>
+      <div id="formulaModalTabs" class="px-5 sm:px-6 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-2 bg-white dark:bg-slate-900"></div>
+      <div id="formulaModalBody" class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION & BILINGUAL UI DICTIONARY (NO ABBREVIATIONS)
+    // =========================================================================
+    const MODULE_REGISTRY = [
+      {
+        id: 'fp2',
+        file: './data/fp2.json',
+        nameEn: 'Further Pure Mathematics 2',
+        nameZh: '進階純粹數學 2（Further Pure Mathematics 2）',
+        accent: 'blue'
+      },
+      {
+        id: 'fp3',
+        file: './data/fp3.json',
+        nameEn: 'Further Pure Mathematics 3',
+        nameZh: '進階純粹數學 3（Further Pure Mathematics 3）',
+        accent: 'indigo'
+      },
+      {
+        id: 'm2',
+        file: './data/m2.json',
+        nameEn: 'Mechanics 2',
+        nameZh: '力學 2（Mechanics 2）',
+        accent: 'emerald'
+      },
+      {
+        id: 'd1',
+        file: './data/d1.json',
+        nameEn: 'Decision Mathematics 1',
+        nameZh: '決策數學 1（Decision Mathematics 1）',
+        accent: 'amber'
+      }
+    ];
+
+    const UI_TEXT = {
+      zh: {
+        appTitle: 'Edexcel 國際高級程度數學（International Advanced Level）',
+        appSubtitle: 'Built by Louis Chu — 您的專業數理教練（Your Professional Maths & Science Coach）',
+        brandPrintLine: 'Built by Louis Chu — Your Professional Maths & Science Coach | admin@louischu.com',
+        brandFooterHtml: 'Built by <span class="font-semibold text-academic-900 dark:text-academic-200">Louis Chu</span> — 您的專業數理教練（Your Professional Maths &amp; Science Coach）<br /><span class="inline-block mt-1">課程查詢與聯絡電郵：<a href="mailto:admin@louischu.com" class="font-medium underline text-academic-700 dark:text-academic-200 hover:text-academic-900">admin@louischu.com</a></span>',
+        backToTopLabel: '返回頁面頂部',
+        copyChapterLink: '複製本章專屬分享連結',
+        copyChapterLinkCopied: '已複製本章專屬連結',
+        prevChapterLabel: '上一章',
+        nextChapterLabel: '下一章',
+        searchMatchesCapped: (shown, total) => `共找到 ${total} 項相關內容（目前顯示前 ${shown} 項，建議輸入更具體關鍵字縮小範圍）`,
+        openMenu: '開啟導航選單',
+        closeMenu: '關閉選單',
+        collapseSidebarDesktop: '收合左側目錄（全寬教學模式）',
+        expandSidebarDesktop: '展開左側目錄',
+        openFormulaBtn: '開啟常用公式速查表',
+        formulaModalTitle: 'Edexcel 國際高級程度數學 — 常用核心公式速查表',
+        formulaModalSubtitle: '涵蓋四個單元必背公式與演算法規則，做題時隨時查閱',
+        closeFormulaBtn: '關閉公式速查表',
+        enableCustomQuiz: '開啟自訂小測勾選模式',
+        exitCustomQuiz: '退出自訂小測勾選模式',
+        customQuizHeading: '老師自訂小測練習卷設定',
+        customQuizTitleLabel: '自訂測驗卷標題',
+        customQuizDefaultTitle: '課堂小測練習卷',
+        customQuizSelectedSummary: (count, marks) => `已勾選 ${count} 條題目・總分 ${marks} 分`,
+        customQuizSelectAllVisible: '全選目前顯示題目',
+        customQuizClearAll: '清除全部勾選',
+        customQuizPrintBtn: '列印已勾選題目為專屬測驗卷 PDF',
+        customQuizNoneAlert: '請先勾選最少 1 條練習題目，再列印專屬測驗卷。',
+        customQuizIncludeLabel: '加入自訂小測卷',
+        customQuizIncludedLabel: '已加入自訂小測卷',
+        assessmentNameField: '學生姓名',
+        assessmentDateField: '日期',
+        assessmentScoreField: '得分',
+        mobileMenuHeading: '數學單元與章節目錄',
+        searchLabel: '搜尋課題、公式或題目關鍵字',
+        searchPlaceholder: '輸入關鍵字（例如：Inequalities、Hyperbolic、Projectile、Dijkstra）...',
+        searchMatches: (count) => `共找到 ${count} 項相關內容`,
+        searchNoMatches: '找不到符合此關鍵字的內容，請嘗試其他字詞。',
+        searchResultsTitle: '全域搜尋結果',
+        clearSearch: '清除搜尋條件',
+        modulesHeading: '數學單元清單',
+        chaptersHeading: '目前單元章節',
+        exportHeading: '匯出與列印文件',
+        modeStudentLabel: '學生練習模式（隱藏所有答案）',
+        modeSolutionLabel: '完整詳解模式（展開所有答案）',
+        switchToSolutionPrompt: '切換至完整詳解模式（展開所有答案）',
+        switchToStudentPrompt: '切換至學生練習模式（隱藏所有答案）',
+        langToggle: '切換至英文介面',
+        themeToDark: '切換至深色模式',
+        themeToLight: '切換至淺色模式',
+        exportPdfStudent: '列印或匯出 PDF（學生練習版）',
+        exportPdfSolution: '列印或匯出 PDF（完整詳解版）',
+        exportDocxStudent: '下載 Word 檔案（學生練習版）',
+        exportDocxSolution: '下載 Word 檔案（完整詳解版）',
+        editionStudent: '學生練習版（不含標準答案）',
+        editionSolution: '完整詳解版（含標準答案與評分標準）',
+        chapterPrefix: (num) => `第 ${num} 章`,
+        sectionKeyConcepts: '核心概念與必背公式',
+        sectionCommonPitfalls: '常見錯誤提醒（Edexcel 失分位分析）',
+        sectionWorkedExamples: '完整示範例題',
+        sectionPracticeQuestions: '分級練習題目（主動回憶訓練）',
+        workedExampleLabel: (num) => `示範例題 ${num}`,
+        practiceQuestionLabel: (num) => `練習題目 ${num}`,
+        totalMarksLabel: (marks) => `總分：${marks} 分`,
+        difficultyLabel: '題目難度',
+        difficultyMap: {
+          Foundation: '基礎鞏固',
+          Standard: '標準考試程度',
+          Challenging: '進階挑戰（歷屆試題風格）'
+        },
+        filterHeading: '按難度篩選練習題目（列印 PDF 亦會只印目前篩選範圍）',
+        filterAll: (n) => `顯示全部練習題目（共 ${n} 題）`,
+        filterFoundation: (n) => `基礎鞏固程度（${n} 題）`,
+        filterStandard: (n) => `標準考試程度（${n} 題）`,
+        filterChallenging: (n) => `歷屆試題風格長題（${n} 題）`,
+        pastPaperBadge: '歷屆試題風格多小題長題',
+        chapterDocxStudent: '下載本章 Word 練習卷（學生版）',
+        chapterDocxSolution: '下載本章 Word 詳解卷（教師／答案版）',
+        showHint: '顯示解題提示',
+        hideHint: '隱藏解題提示',
+        showSolution: '顯示完整評分標準',
+        hideSolution: '隱藏完整評分標準',
+        showWorkedSteps: '展開逐步詳解',
+        hideWorkedSteps: '摺疊逐步詳解',
+        hintHeading: '解題思路提示',
+        solutionHeading: '完整標準答案與 Edexcel 評分標準',
+        pitfallHeading: '常見錯誤提醒',
+        stepLabel: (num) => `步驟 ${num}`,
+        printWorkspaceLabel: '作答與演算區（適合列印或使用 Apple Pencil 手寫練習）',
+        loadingText: '正在載入單元筆記與題庫資料...',
+        loadErrorTitle: '無法載入單元資料',
+        loadErrorHint: '請確認本機伺服器正在運行，且 data 資料夾內包含對應的資料檔案。',
+        jumpToSection: '快速跳轉章節區塊',
+        markLegendTitle: 'Edexcel 評分代號說明',
+        markLegendBody: 'M 代表方法分（Method Mark）、dM 代表依賴前步之方法分（Dependent Method Mark）、A 代表準確分（Accuracy Mark）、B 代表獨立分（Independent Mark）。',
+        offlineReady: '離線瀏覽模式已就緒'
+      },
+      en: {
+        appTitle: 'Edexcel International Advanced Level Mathematics',
+        appSubtitle: 'Built by Louis Chu — Your Professional Maths & Science Coach',
+        brandPrintLine: 'Built by Louis Chu — Your Professional Maths & Science Coach | admin@louischu.com',
+        brandFooterHtml: 'Built by <span class="font-semibold text-academic-900 dark:text-academic-200">Louis Chu</span> — Your Professional Maths &amp; Science Coach<br /><span class="inline-block mt-1">Coaching Enquiries: <a href="mailto:admin@louischu.com" class="font-medium underline text-academic-700 dark:text-academic-200 hover:text-academic-900">admin@louischu.com</a></span>',
+        backToTopLabel: 'Back to Top',
+        copyChapterLink: 'Copy Direct Link to This Chapter',
+        copyChapterLinkCopied: 'Chapter Link Copied to Clipboard',
+        prevChapterLabel: 'Previous Chapter',
+        nextChapterLabel: 'Next Chapter',
+        searchMatchesCapped: (shown, total) => `Found ${total} matching items (showing first ${shown}; enter a more specific keyword to narrow results)`,
+        openMenu: 'Open Navigation Menu',
+        closeMenu: 'Close Menu',
+        collapseSidebarDesktop: 'Collapse Navigation Sidebar (Full-Width Mode)',
+        expandSidebarDesktop: 'Expand Navigation Sidebar',
+        openFormulaBtn: 'Open Formula Quick Reference',
+        formulaModalTitle: 'Edexcel International Advanced Level Mathematics — Formula Quick Reference',
+        formulaModalSubtitle: 'Essential identities, calculus rules, mechanics formulae, and decision algorithms across all four modules',
+        closeFormulaBtn: 'Close Formula Reference',
+        enableCustomQuiz: 'Enable Custom Worksheet Selection Mode',
+        exitCustomQuiz: 'Exit Custom Worksheet Selection Mode',
+        customQuizHeading: 'Custom Assessment Worksheet Builder',
+        customQuizTitleLabel: 'Custom Worksheet Title',
+        customQuizDefaultTitle: 'Classroom Assessment Worksheet',
+        customQuizSelectedSummary: (count, marks) => `${count} Question${count === 1 ? '' : 's'} Selected · Total Marks: ${marks}`,
+        customQuizSelectAllVisible: 'Select All Visible Questions',
+        customQuizClearAll: 'Clear All Selected Questions',
+        customQuizPrintBtn: 'Print Selected Questions as Assessment PDF',
+        customQuizNoneAlert: 'Please select at least 1 practice question before printing a custom worksheet.',
+        customQuizIncludeLabel: 'Include in Custom Worksheet',
+        customQuizIncludedLabel: 'Included in Custom Worksheet',
+        assessmentNameField: 'Student Name',
+        assessmentDateField: 'Date',
+        assessmentScoreField: 'Score',
+        mobileMenuHeading: 'Modules and Chapters',
+        searchLabel: 'Search Topics, Formulas, or Questions',
+        searchPlaceholder: 'Enter keyword (e.g., Inequalities, Hyperbolic, Projectile, Dijkstra)...',
+        searchMatches: (count) => `Found ${count} matching item${count === 1 ? '' : 's'}`,
+        searchNoMatches: 'No matching items found. Please try a different keyword.',
+        searchResultsTitle: 'Search Results Across All Modules',
+        clearSearch: 'Clear Search Filter',
+        modulesHeading: 'Mathematics Modules',
+        chaptersHeading: 'Chapters in Selected Module',
+        exportHeading: 'Export and Print Documents',
+        modeStudentLabel: 'Student Practice Mode (Hide All Answers)',
+        modeSolutionLabel: 'Complete Solutions Mode (Expand All Answers)',
+        switchToSolutionPrompt: 'Switch to Complete Solutions Mode (Expand All Answers)',
+        switchToStudentPrompt: 'Switch to Student Practice Mode (Hide All Answers)',
+        langToggle: 'Switch to Traditional Chinese Interface',
+        themeToDark: 'Switch to Dark Mode',
+        themeToLight: 'Switch to Light Mode',
+        exportPdfStudent: 'Print or Export PDF (Student Practice Edition)',
+        exportPdfSolution: 'Print or Export PDF (Complete Solutions Edition)',
+        exportDocxStudent: 'Download Word Document (Student Practice Edition)',
+        exportDocxSolution: 'Download Word Document (Complete Solutions Edition)',
+        editionStudent: 'Student Practice Edition (Model Answers Hidden)',
+        editionSolution: 'Complete Solutions Edition (With Full Mark Scheme)',
+        chapterPrefix: (num) => `Chapter ${num}`,
+        sectionKeyConcepts: 'Key Concepts and Essential Formulas',
+        sectionCommonPitfalls: 'Common Pitfalls and Examiner Warnings',
+        sectionWorkedExamples: 'Worked Examples',
+        sectionPracticeQuestions: 'Practice Questions (Active Recall)',
+        workedExampleLabel: (num) => `Worked Example ${num}`,
+        practiceQuestionLabel: (num) => `Practice Question ${num}`,
+        totalMarksLabel: (marks) => `Total Marks: ${marks}`,
+        difficultyLabel: 'Difficulty',
+        difficultyMap: {
+          Foundation: 'Foundation',
+          Standard: 'Standard Examination Level',
+          Challenging: 'Challenging (Past Paper Style)'
+        },
+        filterHeading: 'Filter Practice Questions by Difficulty (PDF Print Matches Active Filter)',
+        filterAll: (n) => `Show All Practice Questions (${n})`,
+        filterFoundation: (n) => `Foundation Level (${n})`,
+        filterStandard: (n) => `Standard Examination Level (${n})`,
+        filterChallenging: (n) => `Past Paper Style Long Questions (${n})`,
+        pastPaperBadge: 'Past Paper Style Multi-Part Question',
+        chapterDocxStudent: 'Download Chapter Word Worksheet (Student Practice Edition)',
+        chapterDocxSolution: 'Download Chapter Word Solutions (Complete Mark Scheme Edition)',
+        showHint: 'Show Solving Hint',
+        hideHint: 'Hide Solving Hint',
+        showSolution: 'Show Complete Mark Scheme',
+        hideSolution: 'Hide Complete Mark Scheme',
+        showWorkedSteps: 'Expand Step-by-Step Solution',
+        hideWorkedSteps: 'Collapse Step-by-Step Solution',
+        hintHeading: 'Solving Hint',
+        solutionHeading: 'Complete Model Answer and Edexcel Mark Scheme',
+        pitfallHeading: 'Common Pitfall Warning',
+        stepLabel: (num) => `Step ${num}`,
+        printWorkspaceLabel: 'Student Working Space (Designed for Printing or Apple Pencil Practice)',
+        loadingText: 'Loading module notes and question bank...',
+        loadErrorTitle: 'Unable to Load Module Data',
+        loadErrorHint: 'Please make sure the local web server is running and the data directory contains the corresponding JSON file.',
+        jumpToSection: 'Jump to Chapter Section',
+        markLegendTitle: 'Edexcel Mark Scheme Legend',
+        markLegendBody: 'M denotes Method Mark, dM denotes Dependent Method Mark, A denotes Accuracy Mark, and B denotes Independent Mark.',
+        offlineReady: 'Offline Mode Ready'
+      }
+    };
+
+    // =========================================================================
+    // FORMULA QUICK REFERENCE BOOKLET DATA (ALL 4 MODULES)
+    // =========================================================================
+    const FORMULA_BOOKLET = {
+      fp2: [
+        {
+          titleEn: 'Inequalities and Series (Method of Differences)',
+          titleZh: '不等式與裂項相消法',
+          body: 'Multiply by squared denominator $(x - a)^2 > 0$ ($x \\neq a$) to avoid unknown signs.\n$$\\sum_{r=1}^{n}\\left[f(r) - f(r+1)\\right] = f(1) - f(n+1), \\qquad \\sum_{r=n+1}^{2n} u_r = S_{2n} - S_n$$'
+        },
+        {
+          titleEn: 'Further Complex Numbers and De Moivre\'s Theorem',
+          titleZh: '進階複數、棣莫弗定理與軌跡',
+          body: '$$z = r(\\cos\\theta + i\\sin\\theta) = re^{i\\theta}, \\qquad z^n = r^n e^{in\\theta}$$\n$$z^n + z^{-n} = 2\\cos n\\theta, \\qquad z^n - z^{-n} = 2i\\sin n\\theta$$\nCircle: $|z - z_0| = R$; Perpendicular bisector: $|z - a| = |z - b|$; Half-line: $\\arg(z - a) = \\alpha$.'
+        },
+        {
+          titleEn: 'First and Second Order Differential Equations',
+          titleZh: '一階與二階微分方程',
+          body: 'First order linear $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} + P(x)y = Q(x)$: integrating factor $I(x) = e^{\\int P(x)\\,\\mathrm{d}x}$.\nSecond order $a y\'\' + b y\' + c y = 0$ with auxiliary roots $m_1, m_2$:\n- Distinct real: $y = Ae^{m_1 x} + Be^{m_2 x}$\n- Repeated $m$: $y = (A + Bx)e^{mx}$\n- Complex $\\alpha \\pm i\\beta$: $y = e^{\\alpha x}(A\\cos\\beta x + B\\sin\\beta x)$'
+        },
+        {
+          titleEn: 'Standard Maclaurin and Taylor Series',
+          titleZh: '標準麥克勞林與泰勒展開式',
+          body: '$$f(x) = f(a) + f\'(a)(x-a) + \\frac{f\'\'(a)}{2!}(x-a)^2 + \\frac{f\'\'\'(a)}{3!}(x-a)^3 + \\cdots$$\n$$e^x = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\cdots, \\qquad \\ln(1+x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\cdots \\; (-1 < x \\le 1)$$\n$$\\sin x = x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\cdots, \\qquad \\cos x = 1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\cdots$$'
+        },
+        {
+          titleEn: 'Polar Coordinates',
+          titleZh: '極坐標面積與切線',
+          body: '$$x = r\\cos\\theta, \\qquad y = r\\sin\\theta, \\qquad r^2 = x^2 + y^2, \\qquad A = \\frac{1}{2}\\int_{\\alpha}^{\\beta} r^2\\,\\mathrm{d}\\theta$$\nParallel to initial line: $\\dfrac{\\mathrm{d}y}{\\mathrm{d}\\theta} = 0$; Perpendicular to initial line: $\\dfrac{\\mathrm{d}x}{\\mathrm{d}\\theta} = 0$.'
+        }
+      ],
+      fp3: [
+        {
+          titleEn: 'Hyperbolic Identities and Inverse Logarithmic Forms',
+          titleZh: '雙曲恆等式與反雙曲對數公式',
+          body: '$$\\cosh^2 x - \\sinh^2 x = 1, \\qquad 1 - \\tanh^2 x = \\operatorname{sech}^2 x, \\qquad \\cosh 2x = 2\\cosh^2 x - 1 = 1 + 2\\sinh^2 x$$\n$$\\operatorname{arsinh} x = \\ln\\left(x + \\sqrt{x^2+1}\\right), \\quad \\operatorname{arcosh} x = \\ln\\left(x + \\sqrt{x^2-1}\\right), \\quad \\operatorname{artanh} x = \\frac{1}{2}\\ln\\left(\\frac{1+x}{1-x}\\right)$$'
+        },
+        {
+          titleEn: 'Ellipse and Hyperbola Coordinate Systems',
+          titleZh: '橢圓與雙曲線核心參數',
+          body: 'Ellipse $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$: $b^2 = a^2(1 - e^2)$, foci $(\\pm ae, 0)$, directrices $x = \\pm\\dfrac{a}{e}$, point $(a\\cos t, b\\sin t)$.\nHyperbola $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$: $b^2 = a^2(e^2 - 1)$, asymptotes $y = \\pm\\dfrac{b}{a}x$, point $(a\\sec t, b\\tan t)$ or $(a\\cosh t, b\\sinh t)$.'
+        },
+        {
+          titleEn: 'Inverse Function Derivatives and Standard Integrals',
+          titleZh: '反三角與反雙曲微積分',
+          body: '$$\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\arcsin x) = \\frac{1}{\\sqrt{1-x^2}}, \\quad \\frac{\\mathrm{d}}{\\mathrm{d}x}(\\arctan x) = \\frac{1}{1+x^2}, \\quad \\frac{\\mathrm{d}}{\\mathrm{d}x}(\\operatorname{arsinh} x) = \\frac{1}{\\sqrt{1+x^2}}, \\quad \\frac{\\mathrm{d}}{\\mathrm{d}x}(\\operatorname{arcosh} x) = \\frac{1}{\\sqrt{x^2-1}}$$\nArc length: $s = \\int \\sqrt{1 + (y\')^2}\\,\\mathrm{d}x = \\int \\sqrt{\\dot{x}^2 + \\dot{y}^2}\\,\\mathrm{d}t$; Surface area ($x$-axis): $S = 2\\pi\\int y\\,\\mathrm{d}s$.'
+        },
+        {
+          titleEn: 'Vectors, Planes, and Skew Lines',
+          titleZh: '空間向量、平面距離與異面直線',
+          body: 'Triangle area $= \\frac{1}{2}|\\mathbf{a}\\times\\mathbf{b}|$; Tetrahedron volume $= \\frac{1}{6}|\\mathbf{a}\\cdot(\\mathbf{b}\\times\\mathbf{c})|$.\nPoint $(x_0, y_0, z_0)$ to plane $n_1 x + n_2 y + n_3 z = d$: $D = \\dfrac{|n_1 x_0 + n_2 y_0 + n_3 z_0 - d|}{\\sqrt{n_1^2 + n_2^2 + n_3^2}}$.\nSkew lines $\\mathbf{r}=\\mathbf{a}_1+\\lambda\\mathbf{d}_1$ and $\\mathbf{r}=\\mathbf{a}_2+\\mu\\mathbf{d}_2$: $D = \\dfrac{|(\\mathbf{a}_2 - \\mathbf{a}_1)\\cdot(\\mathbf{d}_1\\times\\mathbf{d}_2)|}{|\\mathbf{d}_1\\times\\mathbf{d}_2|}$.'
+        },
+        {
+          titleEn: 'Further Matrix Algebra and Diagonalisation',
+          titleZh: '特徵值、特徵向量與正交對角化',
+          body: 'Characteristic equation: $\\det(\\mathbf{M} - \\lambda\\mathbf{I}) = 0$; Eigenvectors satisfy $(\\mathbf{M} - \\lambda\\mathbf{I})\\mathbf{v} = \\mathbf{0}$.\nDiagonalisation: $\\mathbf{D} = \\mathbf{P}^{-1}\\mathbf{M}\\mathbf{P} \\implies \\mathbf{M}^n = \\mathbf{P}\\mathbf{D}^n\\mathbf{P}^{-1}$.\nFor real symmetric $\\mathbf{M}$ with normalised orthogonal eigenvectors: $\\mathbf{P}^{-1} = \\mathbf{P}^{\\mathrm{T}}$ and $\\mathbf{D} = \\mathbf{P}^{\\mathrm{T}}\\mathbf{M}\\mathbf{P}$.'
+        }
+      ],
+      m2: [
+        {
+          titleEn: 'Projectiles and Trajectory Equation ($g = 9.8\\,\\mathrm{m\\,s^{-2}}$)',
+          titleZh: '拋體運動與軌跡方程',
+          body: '$$x = (u\\cos\\theta)t, \\qquad y = (u\\sin\\theta)t - \\frac{1}{2}gt^2, \\qquad y = x\\tan\\theta - \\frac{gx^2}{2u^2}(1 + \\tan^2\\theta)$$'
+        },
+        {
+          titleEn: 'Variable Acceleration (Calculus and Vectors)',
+          titleZh: '變加速度微積分運動學',
+          body: '$$\\mathbf{v} = \\frac{\\mathrm{d}\\mathbf{r}}{\\mathrm{d}t}, \\qquad \\mathbf{a} = \\frac{\\mathrm{d}\\mathbf{v}}{\\mathrm{d}t}, \\qquad \\mathbf{r} = \\int \\mathbf{v}\\,\\mathrm{d}t, \\qquad \\mathbf{F} = m\\mathbf{a}$$\nFor total 1D distance travelled, split the integral wherever $v(t) = 0$ and sum $|\\Delta s|$!'
+        },
+        {
+          titleEn: 'Standard Centres of Mass and Toppling',
+          titleZh: '常見圖形重心與斜坡傾倒條件',
+          body: '$$\\bar{x} = \\frac{\\sum m_i x_i}{\\sum m_i}, \\qquad \\bar{y} = \\frac{\\sum m_i y_i}{\\sum m_i}$$\n- Uniform triangular lamina: $\\dfrac{1}{3}$ along each median from base (average of 3 vertices).\n- Uniform circular sector (radius $r$, angle $2\\alpha$): $\\dfrac{2r\\sin\\alpha}{3\\alpha}$ (semicircle: $\\dfrac{4r}{3\\pi}$).\n- Uniform circular arc (radius $r$, angle $2\\alpha$): $\\dfrac{r\\sin\\alpha}{\\alpha}$ (semicircular wire: $\\dfrac{2r}{\\pi}$).\n- Topples before sliding on rough incline $\\theta$ when $\\tan\\theta_{\\text{topple}} < \\mu$.'
+        },
+        {
+          titleEn: 'Work, Energy and Power',
+          titleZh: '功、能量守恆與功率',
+          body: '$$W = Fd\\cos\\theta, \\qquad \\mathrm{KE} = \\frac{1}{2}mv^2, \\qquad \\mathrm{GPE} = mgh, \\qquad P = Fv$$\nWork-Energy Principle: $\\text{Work done by driving forces} - \\text{Work done against resistance} = \\Delta\\mathrm{KE} + \\Delta\\mathrm{GPE}$.'
+        },
+        {
+          titleEn: 'Collisions and Statics of Rigid Bodies',
+          titleZh: '碰撞恢復係數與剛體靜力學',
+          body: 'Impulse: $\\mathbf{I} = m\\mathbf{v} - m\\mathbf{u}$; Conservation of momentum: $m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2$.\nNewton\'s Law of Restitution: $v_2 - v_1 = e(u_1 - u_2)$ ($0 \\le e \\le 1$).\nRigid body equilibrium: $\\sum F_x = 0$, $\\sum F_y = 0$, $\\sum M_{\\text{pivot}} = 0$, and limiting friction $F \\le \\mu R$.'
+        }
+      ],
+      d1: [
+        {
+          titleEn: 'Sorting, Binary Search, Bin Packing and Order',
+          titleZh: '排序、二元搜尋、裝箱與演算法複雜度',
+          body: '- Quick Sort middle-right pivot on $n$ items: index $\\left\\lfloor\\dfrac{n}{2}\\right\\rfloor + 1$ (or $\\lceil (L+R)/2 \\rceil$).\n- Binary Search worst-case comparisons: $\\lfloor\\log_2 n\\rfloor + 1$.\n- Bin Packing lower bound: $\\left\\lceil\\dfrac{\\sum \\text{item weights}}{\\text{bin capacity}}\\right\\rceil$.\n- Runtime scaling for $O(n^k)$: $t_2 \\approx t_1 \\left(\\dfrac{n_2}{n_1}\\right)^k$.'
+        },
+        {
+          titleEn: 'Graphs, Planarity and Graph Algorithms',
+          titleZh: '圖論、平面性與最短路徑／最小生成樹',
+          body: '- Handshaking Lemma: $\\sum \\deg(v) = 2e$ (number of odd-degree vertices is always even).\n- Tree on $n$ vertices has $n - 1$ edges; Complete graph $K_n$ has $\\dfrac{n(n-1)}{2}$ edges.\n- Planar connected graph: Euler\'s formula $v - e + f = 2$, and $e \\le 3v - 6$ ($e \\le 2v - 4$ if triangle-free).\n- Dijkstra trace-back: edge $XY$ lies on shortest path iff $\\text{Final}(Y) - w(X, Y) = \\text{Final}(X)$.'
+        },
+        {
+          titleEn: 'Route Inspection and Travelling Salesperson Problem',
+          titleZh: '路線檢查（郵差問題）與旅行推銷員界限',
+          body: '- Route Inspection: list all pairings of odd-degree vertices; minimum closed route $= \\text{Total network weight} + \\text{minimum pairing sum}$.\n- TSP Upper Bound: $2 \\times \\text{MST}$ (with shortcutting) or Nearest Neighbour tour.\n- TSP Lower Bound: delete one vertex $V$, find residual MST on remaining vertices, add the two shortest edges incident to $V$.\n- Optimal tour $T$ satisfies $\\max(\\text{LB}) \\le T \\le \\min(\\text{UB})$.'
+        },
+        {
+          titleEn: 'Linear Programming and Simplex Algorithm',
+          titleZh: '線性規劃與單純形法樞軸規則',
+          body: '- Pivot column: most negative entry in the objective row ($P$-row).\n- Pivot row: minimum **strictly positive** $\\theta$-ratio $\\left(\\dfrac{\\text{Value}}{\\text{pivot column entry}}\\right)$ — ignore entries $\\le 0$.\n- Optimal tableau reached when NO negative entries remain in the objective row.'
+        },
+        {
+          titleEn: 'Critical Path Analysis and Worker Bounds',
+          titleZh: '關鍵路徑、總浮時與最少工人下界',
+          body: '- Total float of activity $i \\to j$ with duration $d$: $\\text{Total Float} = L_j - E_i - d$ (critical iff $= 0$).\n- Must-be-happening window: $(L_j - d,\\; E_i + d)$ whenever $L_j - d < E_i + d$.\n- Work-content lower bound on workers: $\\left\\lceil\\dfrac{\\sum \\text{durations}}{\\text{minimum project completion time}}\\right\\rceil$.'
+        }
+      ]
+    };
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const state = {
+      lang: localStorage.getItem('ial_math_lang') || 'zh',
+      theme: localStorage.getItem('ial_math_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
+      globalMode: localStorage.getItem('ial_math_mode') || 'student', // 'student' | 'solution'
+      sidebarCollapsed: localStorage.getItem('ial_math_sidebar_collapsed') === 'true',
+      currentModuleId: localStorage.getItem('ial_math_module') || 'fp2',
+      currentChapterId: null,
+      difficultyFilter: 'All', // 'All' | 'Foundation' | 'Standard' | 'Challenging'
+      customSelectMode: false,
+      selectedQuestionIds: new Set(),
+      customWorksheetTitle: '',
+      formulaModalModuleId: null,
+      searchQuery: '',
+      modulesData: {}, // { fp2: {...}, fp3: {...}, m2: {...}, d1: {...} }
+      openHints: new Set(),
+      openSolutions: new Set(),
+      collapsedWorkedExamples: new Set()
+    };
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function t() {
+      return UI_TEXT[state.lang];
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatMathText(str) {
+      if (str === null || str === undefined) return '';
+      const raw = String(str);
+      // Split by display math ($$...$$) and inline math ($...$) so newlines & asterisks
+      // INSIDE LaTeX math are NEVER mangled by <br> or <strong> tags.
+      const tokens = [];
+      let idx = 0;
+      const len = raw.length;
+      while (idx < len) {
+        if (raw[idx] === '\\' && idx + 1 < len && raw[idx + 1] === '$') {
+          tokens.push({ type: 'text', value: '\\$' });
+          idx += 2;
+          continue;
+        }
+        if (raw[idx] === '$' && raw[idx + 1] === '$') {
+          const end = raw.indexOf('$$', idx + 2);
+          if (end !== -1) {
+            tokens.push({ type: 'math', value: raw.slice(idx, end + 2) });
+            idx = end + 2;
+            continue;
+          }
+        }
+        if (raw[idx] === '$') {
+          let end = idx + 1;
+          while (end < len) {
+            if (raw[end] === '\\') { end += 2; continue; }
+            if (raw[end] === '$') break;
+            end += 1;
+          }
+          if (end < len && raw[end] === '$') {
+            tokens.push({ type: 'math', value: raw.slice(idx, end + 1) });
+            idx = end + 1;
+            continue;
+          }
+        }
+        // Accumulate plain text until next $ or \$
+        let next = idx + 1;
+        while (next < len && raw[next] !== '$') {
+          if (raw[next] === '\\' && next + 1 < len && raw[next + 1] === '$') break;
+          next += 1;
+        }
+        tokens.push({ type: 'text', value: raw.slice(idx, next) });
+        idx = next;
+      }
+
+      return tokens.map((tok) => {
+        if (tok.type === 'math') {
+          // Keep raw newlines intact inside math so KaTeX auto-render parses \begin{aligned} cleanly
+          return escapeHtml(tok.value);
+        }
+        return escapeHtml(tok.value)
+          .replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-slate-900 dark:text-white">$1</strong>')
+          .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono">$1</code>')
+          .replace(/\n/g, '<br>');
+      }).join('');
+    }
+
+    function formatQuestionStem(str) {
+      const formatted = formatMathText(str);
+      // Split by <br> (which only exists outside math blocks!) to style leading (a)/(b)/(c)/(d) or a)/b)/c)/d) sub-parts cleanly
+      const lines = formatted.split('<br>');
+      const subpartRegex = /^\s*(?:\(([a-d])\)|([a-d])\))\s+([\s\S]*)$/;
+      const hasSubparts = lines.some((ln) => subpartRegex.test(ln));
+      if (!hasSubparts) return formatted;
+
+      const blocks = [];
+      let currentSubpart = null;
+      lines.forEach((ln) => {
+        const m = ln.match(subpartRegex);
+        if (m) {
+          if (currentSubpart) blocks.push(currentSubpart);
+          const letter = m[1] || m[2];
+          currentSubpart = { type: 'subpart', letter, lines: [m[3]] };
+        } else if (currentSubpart) {
+          if (ln.trim() !== '') currentSubpart.lines.push(ln);
+        } else {
+          blocks.push({ type: 'intro', line: ln });
+        }
+      });
+      if (currentSubpart) blocks.push(currentSubpart);
+
+      return blocks.map((blk) => {
+        if (blk.type === 'intro') {
+          return blk.line.trim() === '' ? '' : `<p class="mb-2">${blk.line}</p>`;
+        }
+        return `<div class="question-subpart"><span class="subpart-badge">(${blk.letter})</span><div class="flex-1 min-w-0 leading-relaxed">${blk.lines.join('<br>')}</div></div>`;
+      }).join('');
+    }
+
+    function pickLang(obj, enKey, zhKey) {
+      if (!obj) return '';
+      if (typeof obj === 'string') return obj;
+      return state.lang === 'zh'
+        ? (obj[zhKey] || obj[enKey] || '')
+        : (obj[enKey] || obj[zhKey] || '');
+    }
+
+    function getMarkBadgeStyle(tag) {
+      const clean = (tag || '').trim();
+      if (/^(d?M|cM)/i.test(clean)) {
+        return {
+          classes: 'bg-blue-100 text-blue-900 border-blue-300 dark:bg-blue-900/50 dark:text-blue-200 dark:border-blue-700',
+          tooltip: clean.startsWith('d') ? 'Dependent Method Mark' : 'Method Mark'
+        };
+      }
+      if (/^A/i.test(clean)) {
+        return {
+          classes: 'bg-emerald-100 text-emerald-900 border-emerald-300 dark:bg-emerald-900/50 dark:text-emerald-200 dark:border-emerald-700',
+          tooltip: 'Accuracy Mark'
+        };
+      }
+      if (/^B/i.test(clean)) {
+        return {
+          classes: 'bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-900/50 dark:text-amber-200 dark:border-amber-700',
+          tooltip: 'Independent Mark'
+        };
+      }
+      return {
+        classes: 'bg-slate-100 text-slate-800 border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600',
+        tooltip: 'Edexcel Mark Scheme Tag'
+      };
+    }
+
+    function renderMarkBadges(markTagString) {
+      if (!markTagString) return '';
+      const tokens = String(markTagString).split(/[\s,+/]+/).filter(Boolean);
+      return tokens.map((token) => {
+        const style = getMarkBadgeStyle(token);
+        return `<span class="mark-badge inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold border ${style.classes}" title="${escapeHtml(style.tooltip)}">${escapeHtml(token)}</span>`;
+      }).join(' ');
+    }
+
+    function getDifficultyBadgeClasses(diff) {
+      if (diff === 'Foundation') {
+        return 'bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-900/30 dark:text-teal-200 dark:border-teal-800';
+      }
+      if (diff === 'Challenging') {
+        return 'bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-900/30 dark:text-rose-200 dark:border-rose-800';
+      }
+      return 'bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-900/30 dark:text-indigo-200 dark:border-indigo-800';
+    }
+
+    function renderMathInContainer(container) {
+      if (!container) return;
+      if (typeof window.renderMathInElement === 'function') {
+        window.renderMathInElement(container, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false,
+          strict: false
+        });
+      } else {
+        // Retry briefly if KaTeX defer script is still initializing
+        setTimeout(() => renderMathInContainer(container), 120);
+      }
+    }
+
+    function applyThemeAndModeClasses() {
+      const htmlEl = document.documentElement;
+      if (state.theme === 'dark') {
+        htmlEl.classList.add('dark');
+      } else {
+        htmlEl.classList.remove('dark');
+      }
+      htmlEl.lang = state.lang === 'zh' ? 'zh-Hant' : 'en';
+
+      document.body.classList.remove('mode-student', 'mode-solution');
+      document.body.classList.add(state.globalMode === 'solution' ? 'mode-solution' : 'mode-student');
+      document.body.classList.toggle('sidebar-collapsed', state.sidebarCollapsed);
+    }
+
+    // =========================================================================
+    // URL HASH DEEP-LINKING & DATA LOADING
+    // =========================================================================
+    function applyHashRouteIfValid() {
+      const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+      if (!rawHash) return false;
+      const parts = rawHash.split('/').filter(Boolean);
+      const hashMod = parts[0];
+      const hashCh = parts[1];
+      if (hashMod && state.modulesData[hashMod]) {
+        state.currentModuleId = hashMod;
+        localStorage.setItem('ial_math_module', hashMod);
+        const mod = state.modulesData[hashMod];
+        const foundCh = hashCh && mod.chapters ? mod.chapters.find((c) => c.chapterId === hashCh) : null;
+        state.currentChapterId = foundCh ? foundCh.chapterId : (mod.chapters && mod.chapters[0] ? mod.chapters[0].chapterId : null);
+        return true;
+      }
+      return false;
+    }
+
+    function syncUrlHash() {
+      if (!state.currentModuleId || !state.currentChapterId) return;
+      const targetHash = `#${state.currentModuleId}/${state.currentChapterId}`;
+      if (window.location.hash !== targetHash && window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState(null, '', targetHash);
+      }
+    }
+
+    async function loadAllModules() {
+      const results = await Promise.allSettled(
+        MODULE_REGISTRY.map(async (mod) => {
+          const response = await fetch(mod.file, { cache: 'no-cache' });
+          if (!response.ok) throw new Error(`HTTP ${response.status} while loading ${mod.file}`);
+          const data = await response.json();
+          state.modulesData[mod.id] = data;
+          return data;
+        })
+      );
+
+      const loadedIds = Object.keys(state.modulesData);
+      if (loadedIds.length === 0) {
+        renderErrorState();
+        return;
+      }
+
+      if (!applyHashRouteIfValid()) {
+        if (!state.modulesData[state.currentModuleId]) {
+          state.currentModuleId = loadedIds[0];
+        }
+        const activeModule = state.modulesData[state.currentModuleId];
+        if (activeModule && activeModule.chapters && activeModule.chapters.length > 0) {
+          state.currentChapterId = activeModule.chapters[0].chapterId;
+        }
+      }
+
+      syncUrlHash();
+      renderAll();
+    }
+
+    function renderErrorState() {
+      const labels = t();
+      const container = document.getElementById('contentContainer');
+      container.innerHTML = `
+        <div class="rounded-2xl border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/40 p-8 text-center">
+          <h2 class="text-lg font-bold text-rose-900 dark:text-rose-200 mb-2">${escapeHtml(labels.loadErrorTitle)}</h2>
+          <p class="text-sm text-rose-700 dark:text-rose-300">${escapeHtml(labels.loadErrorHint)}</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // UI CHROME & NAVIGATION RENDERING
+    // =========================================================================
+    function renderChrome() {
+      const labels = t();
+      document.getElementById('appTitle').textContent = labels.appTitle;
+      document.getElementById('appSubtitle').textContent = labels.appSubtitle;
+      const brandSidebar = document.getElementById('brandCreditSidebar');
+      if (brandSidebar) brandSidebar.innerHTML = labels.brandFooterHtml;
+      document.getElementById('sidebarToggleLabel').textContent = labels.openMenu;
+      document.getElementById('closeSidebarBtn').textContent = labels.closeMenu;
+      document.getElementById('mobileMenuHeading').textContent = labels.mobileMenuHeading;
+      document.getElementById('searchLabel').textContent = labels.searchLabel;
+      document.getElementById('searchInput').placeholder = labels.searchPlaceholder;
+      document.getElementById('modulesHeading').textContent = labels.modulesHeading;
+      document.getElementById('chaptersHeading').textContent = labels.chaptersHeading;
+      document.getElementById('exportHeading').textContent = labels.exportHeading;
+
+      // Global Mode Button
+      const globalModeBtn = document.getElementById('globalModeBtn');
+      if (state.globalMode === 'solution') {
+        globalModeBtn.textContent = labels.modeSolutionLabel;
+        globalModeBtn.title = labels.switchToStudentPrompt;
+        globalModeBtn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 transition-colors cursor-pointer';
+      } else {
+        globalModeBtn.textContent = labels.modeStudentLabel;
+        globalModeBtn.title = labels.switchToSolutionPrompt;
+        globalModeBtn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-academic-700 bg-academic-50 dark:bg-academic-900/40 text-academic-900 dark:text-academic-100 hover:bg-academic-100 dark:hover:bg-academic-900/70 transition-colors cursor-pointer';
+      }
+
+      // Language, Theme, Desktop Sidebar, and Floating Formula Button
+      const desktopSidebarBtn = document.getElementById('desktopSidebarToggleBtn');
+      if (desktopSidebarBtn) {
+        desktopSidebarBtn.textContent = state.sidebarCollapsed ? labels.expandSidebarDesktop : labels.collapseSidebarDesktop;
+      }
+      document.getElementById('langToggleBtn').textContent = labels.langToggle;
+      document.getElementById('themeToggleBtn').textContent = state.theme === 'dark' ? labels.themeToLight : labels.themeToDark;
+      const formulaBtnLabel = document.getElementById('formulaFloatingBtnLabel');
+      if (formulaBtnLabel) formulaBtnLabel.textContent = labels.openFormulaBtn;
+      const backToTopLabel = document.getElementById('backToTopBtnLabel');
+      if (backToTopLabel) backToTopLabel.textContent = labels.backToTopLabel;
+
+      // Export Buttons
+      const exportPdfBtn = document.getElementById('exportPdfBtn');
+      exportPdfBtn.textContent = state.globalMode === 'solution' ? labels.exportPdfSolution : labels.exportPdfStudent;
+
+      const modId = state.currentModuleId;
+      const docxStudent = document.getElementById('exportDocxStudentLink');
+      const docxSolution = document.getElementById('exportDocxSolutionLink');
+      docxStudent.textContent = labels.exportDocxStudent;
+      docxStudent.href = `./exports/student/${modId}_student.docx`;
+      docxStudent.setAttribute('download', `${modId}_student.docx`);
+
+      docxSolution.textContent = labels.exportDocxSolution;
+      docxSolution.href = `./exports/solution/${modId}_solution.docx`;
+      docxSolution.setAttribute('download', `${modId}_solution.docx`);
+    }
+
+    function renderSidebarLists() {
+      const moduleListEl = document.getElementById('moduleList');
+      const chapterListEl = document.getElementById('chapterList');
+      const labels = t();
+
+      moduleListEl.innerHTML = MODULE_REGISTRY.map((reg) => {
+        const modData = state.modulesData[reg.id];
+        const isActive = reg.id === state.currentModuleId && !state.searchQuery.trim();
+        const displayName = modData
+          ? (state.lang === 'zh' ? `${modData.moduleNameZh}（${modData.moduleNameEn}）` : modData.moduleNameEn)
+          : (state.lang === 'zh' ? reg.nameZh : reg.nameEn);
+        const chapterCount = modData && modData.chapters ? modData.chapters.length : 0;
+        const pqCount = modData && modData.chapters
+          ? modData.chapters.reduce((sum, c) => sum + (c.practiceQuestions ? c.practiceQuestions.length : 0), 0)
+          : 0;
+
+        return `
+          <button
+            type="button"
+            data-module-id="${escapeHtml(reg.id)}"
+            class="module-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl border transition-all cursor-pointer ${
+              isActive
+                ? 'bg-academic-900 text-white border-academic-900 shadow-sm'
+                : 'bg-white dark:bg-slate-800/70 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-academic-600 dark:hover:border-academic-600'
+            }"
+          >
+            <div class="text-sm font-semibold leading-snug">${escapeHtml(displayName)}</div>
+            <div class="text-xs mt-0.5 ${isActive ? 'text-blue-200' : 'text-slate-500 dark:text-slate-400'}">
+              ${state.lang === 'zh' ? `共 ${chapterCount} 章・${pqCount} 條練習題目` : `${chapterCount} Chapters · ${pqCount} Practice Questions`}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const activeModule = state.modulesData[state.currentModuleId];
+      if (!activeModule || !activeModule.chapters) {
+        chapterListEl.innerHTML = '';
+        return;
+      }
+
+      chapterListEl.innerHTML = activeModule.chapters.map((ch) => {
+        const isActive = ch.chapterId === state.currentChapterId && !state.searchQuery.trim();
+        const chTitle = state.lang === 'zh'
+          ? `${labels.chapterPrefix(ch.chapterNumber)}：${ch.titleZh}（${ch.titleEn}）`
+          : `${labels.chapterPrefix(ch.chapterNumber)}: ${ch.titleEn}`;
+        const weNum = ch.workedExamples ? ch.workedExamples.length : 0;
+        const pqNum = ch.practiceQuestions ? ch.practiceQuestions.length : 0;
+
+        return `
+          <button
+            type="button"
+            data-chapter-id="${escapeHtml(ch.chapterId)}"
+            class="chapter-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm transition-colors cursor-pointer ${
+              isActive
+                ? 'bg-academic-50 dark:bg-academic-900/40 text-academic-900 dark:text-academic-100 font-semibold border border-academic-200 dark:border-academic-700'
+                : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent'
+            }"
+          >
+            <div class="leading-snug">${escapeHtml(chTitle)}</div>
+            <div class="text-[11px] mt-0.5 text-slate-500 dark:text-slate-400 font-normal">
+              ${state.lang === 'zh' ? `${weNum} 條示範例題・${pqNum} 條練習題目` : `${weNum} Worked Examples · ${pqNum} Practice Questions`}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Attach listeners
+      moduleListEl.querySelectorAll('.module-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const newId = btn.dataset.moduleId;
+          state.currentModuleId = newId;
+          localStorage.setItem('ial_math_module', newId);
+          state.difficultyFilter = 'All';
+          state.selectedQuestionIds.clear();
+          state.searchQuery = '';
+          document.getElementById('searchInput').value = '';
+          const mod = state.modulesData[newId];
+          state.currentChapterId = mod && mod.chapters && mod.chapters[0] ? mod.chapters[0].chapterId : null;
+          syncUrlHash();
+          closeMobileSidebar();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      chapterListEl.querySelectorAll('.chapter-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.currentChapterId = btn.dataset.chapterId;
+          state.difficultyFilter = 'All';
+          state.selectedQuestionIds.clear();
+          state.searchQuery = '';
+          document.getElementById('searchInput').value = '';
+          syncUrlHash();
+          closeMobileSidebar();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    // =========================================================================
+    // CONTENT CARD RENDERERS
+    // =========================================================================
+    function renderStepsHtml(steps) {
+      const labels = t();
+      return (steps || []).map((step, index) => {
+        const explanation = pickLang(step, 'explanationEn', 'explanationZh');
+        const badges = renderMarkBadges(step.markTag);
+        const stepDiagram = step.svgDiagram
+          ? `<div class="diagram-canvas my-3">${step.svgDiagram}</div>`
+          : '';
+        const stepTable = step.htmlTable
+          ? `<div class="math-table-wrap my-3">${step.htmlTable}</div>`
+          : '';
+
+        return `
+          <div class="solution-step rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/50 p-4">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+              <div class="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                ${escapeHtml(labels.stepLabel(index + 1))}
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${badges}
+              </div>
+            </div>
+            ${explanation ? `<p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed mb-2">${formatMathText(explanation)}</p>` : ''}
+            ${step.math ? `<div class="text-slate-900 dark:text-slate-50 overflow-x-auto">${formatMathText(step.math)}</div>` : ''}
+            ${stepDiagram}
+            ${stepTable}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderWorkedExampleCard(example) {
+      const labels = t();
+      const title = state.lang === 'zh'
+        ? `${labels.workedExampleLabel(example.number)}：${example.titleZh}（${example.titleEn}）`
+        : `${labels.workedExampleLabel(example.number)}: ${example.titleEn}`;
+      const isCollapsed = state.collapsedWorkedExamples.has(example.id);
+      const pitfallText = pickLang(example, 'pitfallEn', 'pitfallZh');
+      const allowBreakClass = (example.steps && example.steps.length >= 5) ? 'allow-step-break' : '';
+
+      return `
+        <article class="example-card ${allowBreakClass} rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 shadow-sm overflow-hidden">
+          <div class="px-5 sm:px-6 py-4 bg-academic-50/70 dark:bg-academic-900/20 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <h4 class="text-base font-bold text-academic-900 dark:text-academic-100">${escapeHtml(title)}</h4>
+            <div class="flex items-center gap-2">
+              ${example.marksTotal ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-academic-200 dark:border-academic-700 text-academic-900 dark:text-academic-200">${escapeHtml(labels.totalMarksLabel(example.marksTotal))}</span>` : ''}
+              <button
+                type="button"
+                data-toggle-example="${escapeHtml(example.id)}"
+                class="no-print px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
+              >
+                ${escapeHtml(isCollapsed ? labels.showWorkedSteps : labels.hideWorkedSteps)}
+              </button>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-4">
+            <!-- Standard English Edexcel Exam Question Stem -->
+            <div class="text-[15px] leading-relaxed text-slate-900 dark:text-slate-100">
+              ${formatQuestionStem(example.questionEn)}
+            </div>
+
+            ${example.svgDiagram ? `<div class="diagram-canvas">${example.svgDiagram}</div>` : ''}
+            ${example.htmlTable ? `<div class="math-table-wrap">${example.htmlTable}</div>` : ''}
+
+            <div data-example-body="${escapeHtml(example.id)}" class="${isCollapsed ? 'hidden' : 'block'} space-y-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+              <div class="text-xs font-bold uppercase tracking-wider text-academic-700 dark:text-academic-200">
+                ${escapeHtml(labels.solutionHeading)}
+              </div>
+              <div class="space-y-2.5">
+                ${renderStepsHtml(example.steps)}
+              </div>
+              ${pitfallText ? `
+                <div class="pitfall-card rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50/80 dark:bg-amber-950/30 p-3.5 text-sm text-amber-950 dark:text-amber-200">
+                  <span class="font-bold">${escapeHtml(labels.pitfallHeading)}：</span>${formatMathText(pitfallText)}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPracticeQuestionCard(pq) {
+      const labels = t();
+      const title = state.lang === 'zh'
+        ? `${labels.practiceQuestionLabel(pq.number)}：${pq.titleZh}（${pq.titleEn}）`
+        : `${labels.practiceQuestionLabel(pq.number)}: ${pq.titleEn}`;
+      const diffDisplay = labels.difficultyMap[pq.difficulty] || pq.difficulty;
+      const hintText = pickLang(pq, 'hintEn', 'hintZh');
+      const pitfallText = pickLang(pq, 'pitfallEn', 'pitfallZh');
+
+      const isHintOpen = state.openHints.has(pq.id);
+      const isSolutionOpen = state.globalMode === 'solution' || state.openSolutions.has(pq.id);
+      const isSelected = state.selectedQuestionIds.has(pq.id);
+      const allowBreakClass = (pq.steps && pq.steps.length >= 5) ? 'allow-step-break' : '';
+
+      return `
+        <article data-question-card="${escapeHtml(pq.id)}" class="question-card ${isSelected ? 'is-worksheet-selected ring-2 ring-academic-600' : ''} ${allowBreakClass} rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 shadow-sm overflow-hidden transition-shadow">
+          <div class="px-5 sm:px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              ${state.customSelectMode ? `
+                <label class="no-print inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border cursor-pointer select-none text-xs font-semibold transition-colors ${
+                  isSelected
+                    ? 'border-academic-600 bg-academic-100 text-academic-900 dark:bg-academic-900/50 dark:text-academic-100'
+                    : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200'
+                }">
+                  <input type="checkbox" data-select-question="${escapeHtml(pq.id)}" class="w-4 h-4 accent-blue-700 cursor-pointer" ${isSelected ? 'checked' : ''} />
+                  <span data-select-label="${escapeHtml(pq.id)}">${escapeHtml(isSelected ? labels.customQuizIncludedLabel : labels.customQuizIncludeLabel)}</span>
+                </label>
+              ` : ''}
+              <h4 class="text-base font-bold text-slate-900 dark:text-white">${escapeHtml(title)}</h4>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${(pq.examStyle || pq.difficulty === 'Challenging') ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border border-purple-300 bg-purple-50 text-purple-900 dark:border-purple-700 dark:bg-purple-950/40 dark:text-purple-200">${escapeHtml(labels.pastPaperBadge)}</span>` : ''}
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border ${getDifficultyBadgeClasses(pq.difficulty)}">
+                ${escapeHtml(labels.difficultyLabel)}: ${escapeHtml(diffDisplay)}
+              </span>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-slate-700 text-slate-800 dark:text-slate-100">
+                ${escapeHtml(labels.totalMarksLabel(pq.marksTotal))}
+              </span>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-4">
+            <!-- Standard English Edexcel Exam Question Stem -->
+            <div class="text-[15px] leading-relaxed text-slate-900 dark:text-slate-100">
+              ${formatQuestionStem(pq.questionEn)}
+            </div>
+
+            ${pq.svgDiagram ? `<div class="diagram-canvas">${pq.svgDiagram}</div>` : ''}
+            ${pq.htmlTable ? `<div class="math-table-wrap">${pq.htmlTable}</div>` : ''}
+
+            <!-- Print-Only Student Workspace -->
+            <div class="print-workspace">
+              <div class="text-xs font-semibold text-slate-500">${escapeHtml(labels.printWorkspaceLabel)}</div>
+            </div>
+
+            <!-- Staged Active Recall Action Bar -->
+            <div class="no-print flex flex-wrap items-center gap-2.5 pt-2">
+              ${hintText ? `
+                <button
+                  type="button"
+                  data-toggle-hint="${escapeHtml(pq.id)}"
+                  class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
+                    isHintOpen
+                      ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200'
+                      : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
+                  }"
+                >
+                  ${escapeHtml(isHintOpen ? labels.hideHint : labels.showHint)}
+                </button>
+              ` : ''}
+
+              <button
+                type="button"
+                data-toggle-solution="${escapeHtml(pq.id)}"
+                class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
+                  isSolutionOpen
+                    ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700'
+                    : 'border-academic-700 bg-academic-900 text-white hover:bg-academic-800'
+                }"
+              >
+                ${escapeHtml(isSolutionOpen ? labels.hideSolution : labels.showSolution)}
+              </button>
+            </div>
+
+            <!-- Hint Panel -->
+            ${hintText ? `
+              <div data-hint-panel="${escapeHtml(pq.id)}" class="practice-hint-panel ${isHintOpen ? 'block' : 'hidden'} rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/30 p-4">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300 mb-1.5">
+                  ${escapeHtml(labels.hintHeading)}
+                </div>
+                <div class="text-sm text-amber-950 dark:text-amber-100 leading-relaxed">${formatMathText(hintText)}</div>
+              </div>
+            ` : ''}
+
+            <!-- Model Answer & Edexcel Mark Scheme Panel -->
+            <div data-solution-panel="${escapeHtml(pq.id)}" class="practice-solution-panel ${isSolutionOpen ? 'block' : 'hidden'} space-y-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                ${escapeHtml(labels.solutionHeading)}
+              </div>
+              <div class="space-y-2.5">
+                ${renderStepsHtml(pq.steps)}
+              </div>
+              ${pitfallText ? `
+                <div class="pitfall-card rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50/80 dark:bg-rose-950/30 p-3.5 text-sm text-rose-950 dark:text-rose-200">
+                  <span class="font-bold">${escapeHtml(labels.pitfallHeading)}：</span>${formatMathText(pitfallText)}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // MAIN CONTENT RENDERING (CHAPTER VIEW OR SEARCH VIEW)
+    // =========================================================================
+    function renderChapterView() {
+      const container = document.getElementById('contentContainer');
+      const labels = t();
+      const mod = state.modulesData[state.currentModuleId];
+      if (!mod || !mod.chapters || mod.chapters.length === 0) {
+        renderErrorState();
+        return;
+      }
+
+      const chapterIdx = Math.max(0, mod.chapters.findIndex((c) => c.chapterId === state.currentChapterId));
+      const chapter = mod.chapters[chapterIdx] || mod.chapters[0];
+      state.currentChapterId = chapter.chapterId;
+      syncUrlHash();
+      const prevChapter = chapterIdx > 0 ? mod.chapters[chapterIdx - 1] : null;
+      const nextChapter = chapterIdx < mod.chapters.length - 1 ? mod.chapters[chapterIdx + 1] : null;
+
+      const moduleDisplay = state.lang === 'zh'
+        ? `${mod.moduleNameZh}（${mod.moduleNameEn}）`
+        : mod.moduleNameEn;
+      const chapterDisplay = state.lang === 'zh'
+        ? `${labels.chapterPrefix(chapter.chapterNumber)}：${chapter.titleZh}（${chapter.titleEn}）`
+        : `${labels.chapterPrefix(chapter.chapterNumber)}: ${chapter.titleEn}`;
+      const summary = pickLang(chapter, 'summaryEn', 'summaryZh');
+      const editionLabel = state.globalMode === 'solution' ? labels.editionSolution : labels.editionStudent;
+
+      // Key Concepts HTML
+      const conceptsHtml = (chapter.keyConcepts || []).map((concept) => {
+        const title = pickLang(concept, 'titleEn', 'titleZh');
+        const body = typeof concept === 'string' ? concept : pickLang(concept, 'contentEn', 'contentZh');
+        return `
+          <div class="concept-card rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 p-5 shadow-sm">
+            ${title ? `<h4 class="text-sm sm:text-base font-bold text-academic-900 dark:text-academic-200 mb-2">${escapeHtml(title)}</h4>` : ''}
+            <div class="text-sm sm:text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">${formatMathText(body)}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Common Pitfalls HTML
+      const pitfallsHtml = (chapter.commonPitfalls || []).map((pitfall) => {
+        const title = pickLang(pitfall, 'titleEn', 'titleZh');
+        const detail = typeof pitfall === 'string' ? pitfall : pickLang(pitfall, 'detailEn', 'detailZh');
+        return `
+          <div class="pitfall-card rounded-xl border border-amber-300 dark:border-amber-800/80 bg-amber-50/70 dark:bg-amber-950/30 p-4">
+            ${title ? `<h4 class="text-sm font-bold text-amber-950 dark:text-amber-200 mb-1">${escapeHtml(title)}</h4>` : ''}
+            <div class="text-sm leading-relaxed text-amber-900 dark:text-amber-100">${formatMathText(detail)}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Worked Examples & Practice Questions HTML (with active difficulty filter)
+      const allPqs = chapter.practiceQuestions || [];
+      const countF = allPqs.filter((q) => q.difficulty === 'Foundation').length;
+      const countS = allPqs.filter((q) => q.difficulty === 'Standard').length;
+      const countC = allPqs.filter((q) => q.difficulty === 'Challenging').length;
+      const filteredPqs = state.difficultyFilter === 'All'
+        ? allPqs
+        : allPqs.filter((q) => q.difficulty === state.difficultyFilter);
+
+      const workedExamplesHtml = (chapter.workedExamples || []).map(renderWorkedExampleCard).join('');
+      const practiceQuestionsHtml = filteredPqs.map(renderPracticeQuestionCard).join('');
+
+      const filterPillClass = (val) => state.difficultyFilter === val
+        ? 'bg-academic-900 text-white border-academic-900'
+        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:border-academic-600';
+
+      const activeFilterPrintNote = state.difficultyFilter === 'All'
+        ? ''
+        : ` — ${labels.difficultyMap[state.difficultyFilter] || state.difficultyFilter} (${filteredPqs.length})`;
+
+      const selectedPqs = allPqs.filter((q) => state.selectedQuestionIds.has(q.id));
+      const selectedMarksTotal = selectedPqs.reduce((acc, q) => acc + (Number(q.marksTotal) || 0), 0);
+      const worksheetTitleDisplay = state.customWorksheetTitle.trim() || labels.customQuizDefaultTitle;
+
+      container.innerHTML = `
+        <!-- Print-Only Default Document Header -->
+        <div class="print-only-header print-default-header">
+          <div class="flex items-center justify-between gap-2 text-xs uppercase tracking-wider font-semibold">
+            <span>Pearson Edexcel International Advanced Level Mathematics</span>
+            <span>${escapeHtml(labels.brandPrintLine)}</span>
+          </div>
+          <div class="text-xl font-bold mt-1">${escapeHtml(moduleDisplay)} — ${escapeHtml(chapterDisplay)}</div>
+          <div class="text-xs mt-1 font-medium">${escapeHtml(editionLabel)}${escapeHtml(activeFilterPrintNote)}</div>
+        </div>
+
+        <!-- Print-Only Custom Assessment Worksheet Header -->
+        <div class="custom-assessment-header">
+          <div class="flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wider">
+            <span>Pearson Edexcel International Advanced Level Mathematics</span>
+            <span>${escapeHtml(labels.brandPrintLine)}</span>
+          </div>
+          <div id="printCustomTitleDisplay" class="text-xl font-bold mt-1.5">${escapeHtml(worksheetTitleDisplay)}</div>
+          <div class="text-xs mt-0.5">${escapeHtml(moduleDisplay)} — ${escapeHtml(chapterDisplay)} (${escapeHtml(editionLabel)})</div>
+          <div class="mt-3 pt-2.5 border-t border-slate-500 grid grid-cols-3 gap-4 text-xs font-semibold">
+            <div>${escapeHtml(labels.assessmentNameField)}: ________________________</div>
+            <div>${escapeHtml(labels.assessmentDateField)}: ________________</div>
+            <div id="printCustomScoreDisplay">${escapeHtml(labels.assessmentScoreField)}: ______ / ${selectedMarksTotal}</div>
+          </div>
+        </div>
+
+        <!-- Screen Chapter Hero Header -->
+        <section class="no-print mb-8">
+          <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-academic-100 dark:bg-academic-900/40 text-academic-900 dark:text-academic-200 mb-3">
+            ${escapeHtml(moduleDisplay)}
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            ${escapeHtml(chapterDisplay)}
+          </h2>
+          ${summary ? `<p class="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(summary)}</p>` : ''}
+
+          <!-- Quick Section Jump Links & Per-Chapter Word Downloads -->
+          <div class="mt-5 flex flex-wrap gap-2" aria-label="${escapeHtml(labels.jumpToSection)}">
+            <a href="#section-concepts" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-academic-600">
+              ${escapeHtml(labels.sectionKeyConcepts)}
+            </a>
+            <a href="#section-pitfalls" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-amber-500">
+              ${escapeHtml(labels.sectionCommonPitfalls)}
+            </a>
+            <a href="#section-worked" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-academic-600">
+              ${escapeHtml(labels.sectionWorkedExamples)} (${(chapter.workedExamples || []).length})
+            </a>
+            <a href="#section-practice" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-600">
+              ${escapeHtml(labels.sectionPracticeQuestions)} (${allPqs.length})
+            </a>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a href="./exports/student/chapters/${escapeHtml(chapter.chapterId)}_student.docx" download="${escapeHtml(chapter.chapterId)}_student.docx" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700">
+              ${escapeHtml(labels.chapterDocxStudent)}
+            </a>
+            <a href="./exports/solution/chapters/${escapeHtml(chapter.chapterId)}_solution.docx" download="${escapeHtml(chapter.chapterId)}_solution.docx" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold border border-academic-200 dark:border-academic-700 bg-academic-50 dark:bg-academic-900/30 text-academic-900 dark:text-academic-200 hover:bg-academic-100 dark:hover:bg-academic-900/50">
+              ${escapeHtml(labels.chapterDocxSolution)}
+            </a>
+            <button type="button" id="copyChapterLinkBtn" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors cursor-pointer">
+              ${escapeHtml(labels.copyChapterLink)}
+            </button>
+          </div>
+        </section>
+
+        <!-- Section 1: Key Concepts -->
+        <section id="section-concepts" class="mb-10 scroll-mt-24">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white pb-2 mb-4 border-b border-slate-200 dark:border-slate-800">
+            ${escapeHtml(labels.sectionKeyConcepts)}
+          </h3>
+          <div class="grid grid-cols-1 gap-4">
+            ${conceptsHtml}
+          </div>
+        </section>
+
+        <!-- Section 2: Common Pitfalls -->
+        <section id="section-pitfalls" class="mb-10 scroll-mt-24">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white pb-2 mb-4 border-b border-slate-200 dark:border-slate-800">
+            ${escapeHtml(labels.sectionCommonPitfalls)}
+          </h3>
+          <div class="grid grid-cols-1 gap-3.5">
+            ${pitfallsHtml}
+          </div>
+        </section>
+
+        <!-- Mark Scheme Legend -->
+        <div id="markLegendBox" class="print-card mb-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/70 p-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+          <span class="font-bold text-slate-900 dark:text-white">${escapeHtml(labels.markLegendTitle)}：</span>
+          ${escapeHtml(labels.markLegendBody)}
+        </div>
+
+        <!-- Section 3: Worked Examples -->
+        <section id="section-worked" class="mb-12 scroll-mt-24">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white pb-2 mb-5 border-b border-slate-200 dark:border-slate-800">
+            ${escapeHtml(labels.sectionWorkedExamples)}
+          </h3>
+          <div class="space-y-6">
+            ${workedExamplesHtml}
+          </div>
+        </section>
+
+        <!-- Section 4: Practice Questions -->
+        <section id="section-practice" class="mb-12 scroll-mt-24">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white pb-2 mb-4 border-b border-slate-200 dark:border-slate-800">
+            ${escapeHtml(labels.sectionPracticeQuestions)} (${filteredPqs.length} / ${allPqs.length})
+          </h3>
+          <!-- Difficulty Filter Bar & Custom Worksheet Builder -->
+          <div class="no-print mb-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(labels.filterHeading)}</div>
+              <button
+                type="button"
+                id="toggleCustomSelectBtn"
+                class="px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                  state.customSelectMode
+                    ? 'border-purple-600 bg-purple-600 text-white hover:bg-purple-700'
+                    : 'border-academic-600 bg-academic-50 dark:bg-academic-900/30 text-academic-900 dark:text-academic-200 hover:bg-academic-100 dark:hover:bg-academic-900/50'
+                }"
+              >
+                ${escapeHtml(state.customSelectMode ? labels.exitCustomQuiz : labels.enableCustomQuiz)}
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-filter-diff="All" class="px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${filterPillClass('All')}">
+                ${escapeHtml(labels.filterAll(allPqs.length))}
+              </button>
+              <button type="button" data-filter-diff="Foundation" class="px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${filterPillClass('Foundation')}">
+                ${escapeHtml(labels.filterFoundation(countF))}
+              </button>
+              <button type="button" data-filter-diff="Standard" class="px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${filterPillClass('Standard')}">
+                ${escapeHtml(labels.filterStandard(countS))}
+              </button>
+              <button type="button" data-filter-diff="Challenging" class="px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${filterPillClass('Challenging')}">
+                ${escapeHtml(labels.filterChallenging(countC))}
+              </button>
+            </div>
+
+            ${state.customSelectMode ? `
+              <div class="pt-3.5 border-t border-slate-200 dark:border-slate-800 space-y-3 bg-academic-50/50 dark:bg-academic-950/30 -mx-4 -mb-4 px-4 py-3.5 rounded-b-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-academic-900 dark:text-academic-200">${escapeHtml(labels.customQuizHeading)}</span>
+                  <span id="customQuizSummaryText" class="text-xs font-bold text-emerald-800 dark:text-emerald-300">
+                    ${escapeHtml(labels.customQuizSelectedSummary(selectedPqs.length, selectedMarksTotal))}
+                  </span>
+                </div>
+                <div class="flex flex-wrap items-end gap-2.5">
+                  <div class="flex-1 min-w-[220px]">
+                    <label for="customWorksheetTitleInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
+                      ${escapeHtml(labels.customQuizTitleLabel)}
+                    </label>
+                    <input
+                      id="customWorksheetTitleInput"
+                      type="text"
+                      value="${escapeHtml(state.customWorksheetTitle)}"
+                      placeholder="${escapeHtml(labels.customQuizDefaultTitle)}"
+                      class="w-full px-3 py-2 rounded-lg text-sm bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-academic-600"
+                    />
+                  </div>
+                  <button type="button" id="selectAllVisibleBtn" class="px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer">
+                    ${escapeHtml(labels.customQuizSelectAllVisible)}
+                  </button>
+                  <button type="button" id="clearAllSelectedBtn" class="px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer">
+                    ${escapeHtml(labels.customQuizClearAll)}
+                  </button>
+                  <button type="button" id="printCustomWorksheetBtn" class="px-4 py-2 rounded-lg text-xs font-bold bg-academic-900 hover:bg-academic-800 text-white cursor-pointer">
+                    ${escapeHtml(labels.customQuizPrintBtn)}
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+          <div class="space-y-6">
+            ${practiceQuestionsHtml}
+          </div>
+        </section>
+
+        <!-- Previous / Next Chapter Navigation -->
+        <nav class="no-print mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label="Chapter Pagination">
+          <div>
+            ${prevChapter ? `
+              <button type="button" data-goto-chapter="${escapeHtml(prevChapter.chapterId)}" class="w-full text-left px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-academic-600 transition-colors cursor-pointer">
+                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(labels.prevChapterLabel)}</div>
+                <div class="text-sm font-bold text-academic-900 dark:text-academic-200 mt-0.5">${escapeHtml(state.lang === 'zh' ? `${labels.chapterPrefix(prevChapter.chapterNumber)}：${prevChapter.titleZh}` : `${labels.chapterPrefix(prevChapter.chapterNumber)}: ${prevChapter.titleEn}`)}</div>
+              </button>
+            ` : ''}
+          </div>
+          <div>
+            ${nextChapter ? `
+              <button type="button" data-goto-chapter="${escapeHtml(nextChapter.chapterId)}" class="w-full text-left sm:text-right px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-academic-600 transition-colors cursor-pointer">
+                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(labels.nextChapterLabel)}</div>
+                <div class="text-sm font-bold text-academic-900 dark:text-academic-200 mt-0.5">${escapeHtml(state.lang === 'zh' ? `${labels.chapterPrefix(nextChapter.chapterNumber)}：${nextChapter.titleZh}` : `${labels.chapterPrefix(nextChapter.chapterNumber)}: ${nextChapter.titleEn}`)}</div>
+              </button>
+            ` : ''}
+          </div>
+        </nav>
+
+        <!-- Page Footer Brand Attribution -->
+        <footer class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          ${labels.brandFooterHtml}
+        </footer>
+      `;
+
+      attachCardListeners(container);
+      renderMathInContainer(container);
+    }
+
+    function renderSearchResults() {
+      const container = document.getElementById('contentContainer');
+      const labels = t();
+      const query = state.searchQuery.trim().toLowerCase();
+      const matches = [];
+
+      Object.values(state.modulesData).forEach((mod) => {
+        (mod.chapters || []).forEach((ch) => {
+          const chBlob = JSON.stringify({
+            titleEn: ch.titleEn,
+            titleZh: ch.titleZh,
+            summaryEn: ch.summaryEn,
+            summaryZh: ch.summaryZh,
+            keyConcepts: ch.keyConcepts,
+            commonPitfalls: ch.commonPitfalls
+          }).toLowerCase();
+
+          if (chBlob.includes(query)) {
+            matches.push({
+              kind: 'chapter',
+              mod,
+              ch
+            });
+          }
+
+          (ch.workedExamples || []).forEach((we) => {
+            const searchable = [
+              we.titleEn, we.titleZh, we.questionEn, we.pitfallEn, we.pitfallZh,
+              ...(we.steps || []).map((s) => `${s.explanationEn || ''} ${s.explanationZh || ''} ${s.math || ''}`)
+            ].join(' ').toLowerCase();
+            if (searchable.includes(query)) {
+              matches.push({ kind: 'workedExample', mod, ch, item: we });
+            }
+          });
+
+          (ch.practiceQuestions || []).forEach((pq) => {
+            const searchable = [
+              pq.titleEn, pq.titleZh, pq.questionEn, pq.hintEn, pq.hintZh, pq.pitfallEn, pq.pitfallZh,
+              ...(pq.steps || []).map((s) => `${s.explanationEn || ''} ${s.explanationZh || ''} ${s.math || ''}`)
+            ].join(' ').toLowerCase();
+            if (searchable.includes(query)) {
+              matches.push({ kind: 'practiceQuestion', mod, ch, item: pq });
+            }
+          });
+        });
+      });
+
+      const MAX_SEARCH_DISPLAY = 40;
+      const visibleMatches = matches.slice(0, MAX_SEARCH_DISPLAY);
+      const statusText = matches.length > MAX_SEARCH_DISPLAY
+        ? labels.searchMatchesCapped(visibleMatches.length, matches.length)
+        : labels.searchMatches(matches.length);
+
+      const statusEl = document.getElementById('searchStatus');
+      statusEl.textContent = statusText;
+      statusEl.classList.remove('hidden');
+
+      if (matches.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center space-y-4">
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">${escapeHtml(labels.searchResultsTitle)}</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">${escapeHtml(labels.searchNoMatches)}</p>
+            <button id="clearSearchBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-academic-900 text-white cursor-pointer">
+              ${escapeHtml(labels.clearSearch)}
+            </button>
+          </div>
+        `;
+        document.getElementById('clearSearchBtn').addEventListener('click', clearSearch);
+        return;
+      }
+
+      const cardsHtml = visibleMatches.map((m) => {
+        const modLabel = state.lang === 'zh' ? `${m.mod.moduleNameZh}（${m.mod.moduleNameEn}）` : m.mod.moduleNameEn;
+        const chLabel = state.lang === 'zh' ? `${labels.chapterPrefix(m.ch.chapterNumber)}：${m.ch.titleZh}` : `${labels.chapterPrefix(m.ch.chapterNumber)}: ${m.ch.titleEn}`;
+
+        if (m.kind === 'chapter') {
+          return `
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-semibold text-academic-700 dark:text-academic-200">${escapeHtml(modLabel)}</div>
+                <div class="text-base font-bold text-slate-900 dark:text-white mt-0.5">${escapeHtml(chLabel)}</div>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">${escapeHtml(pickLang(m.ch, 'summaryEn', 'summaryZh'))}</p>
+              </div>
+              <button
+                type="button"
+                data-jump-module="${escapeHtml(m.mod.moduleId)}"
+                data-jump-chapter="${escapeHtml(m.ch.chapterId)}"
+                class="jump-chapter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-academic-900 text-white hover:bg-academic-800 cursor-pointer"
+              >
+                ${state.lang === 'zh' ? '開啟此章節完整筆記' : 'Open Complete Chapter Notes'}
+              </button>
+            </div>
+          `;
+        }
+
+        const headerBadge = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
+            <span class="text-xs font-semibold text-academic-700 dark:text-academic-200">${escapeHtml(modLabel)} — ${escapeHtml(chLabel)}</span>
+            <button
+              type="button"
+              data-jump-module="${escapeHtml(m.mod.moduleId)}"
+              data-jump-chapter="${escapeHtml(m.ch.chapterId)}"
+              class="jump-chapter-btn text-xs font-semibold text-academic-700 dark:text-academic-200 underline cursor-pointer"
+            >
+              ${state.lang === 'zh' ? '前往所屬章節' : 'Go to Chapter'}
+            </button>
+          </div>
+        `;
+
+        return `
+          <div>
+            ${headerBadge}
+            ${m.kind === 'workedExample' ? renderWorkedExampleCard(m.item) : renderPracticeQuestionCard(m.item)}
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-white">${escapeHtml(labels.searchResultsTitle)}</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(statusText)}</p>
+          </div>
+          <button id="clearSearchBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">
+            ${escapeHtml(labels.clearSearch)}
+          </button>
+        </div>
+        <div class="space-y-6">
+          ${cardsHtml}
+        </div>
+      `;
+
+      document.getElementById('clearSearchBtn').addEventListener('click', clearSearch);
+      container.querySelectorAll('.jump-chapter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.currentModuleId = btn.dataset.jumpModule;
+          state.currentChapterId = btn.dataset.jumpChapter;
+          localStorage.setItem('ial_math_module', state.currentModuleId);
+          clearSearch();
+        });
+      });
+      attachCardListeners(container);
+      renderMathInContainer(container);
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchStatus').classList.add('hidden');
+      renderAll();
+    }
+
+    function attachCardListeners(container) {
+      // Copy Direct Chapter Link button
+      const copyLinkBtn = container.querySelector('#copyChapterLinkBtn');
+      if (copyLinkBtn) {
+        copyLinkBtn.addEventListener('click', () => {
+          syncUrlHash();
+          const url = window.location.href;
+          const labels = t();
+          const markCopied = () => {
+            copyLinkBtn.textContent = labels.copyChapterLinkCopied;
+            setTimeout(() => { copyLinkBtn.textContent = labels.copyChapterLink; }, 2200);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(markCopied).catch(() => {
+              window.prompt(labels.copyChapterLink, url);
+            });
+          } else {
+            window.prompt(labels.copyChapterLink, url);
+          }
+        });
+      }
+
+      // Previous / Next Chapter bottom pagination buttons
+      container.querySelectorAll('[data-goto-chapter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.currentChapterId = btn.dataset.gotoChapter;
+          state.difficultyFilter = 'All';
+          state.selectedQuestionIds.clear();
+          syncUrlHash();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      container.querySelectorAll('[data-filter-diff]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.difficultyFilter = btn.dataset.filterDiff;
+          renderMainContentOnly();
+        });
+      });
+
+      // Custom Worksheet Selection Mode handlers
+      const toggleCustomBtn = container.querySelector('#toggleCustomSelectBtn');
+      if (toggleCustomBtn) {
+        toggleCustomBtn.addEventListener('click', () => {
+          state.customSelectMode = !state.customSelectMode;
+          renderMainContentOnly();
+        });
+      }
+
+      const updateCustomQuizSummaryInPlace = () => {
+        const labels = t();
+        const mod = state.modulesData[state.currentModuleId];
+        const ch = mod && mod.chapters ? mod.chapters.find((c) => c.chapterId === state.currentChapterId) : null;
+        const allPqs = ch ? (ch.practiceQuestions || []) : [];
+        const selPqs = allPqs.filter((q) => state.selectedQuestionIds.has(q.id));
+        const totalMarks = selPqs.reduce((acc, q) => acc + (Number(q.marksTotal) || 0), 0);
+        const sumEl = container.querySelector('#customQuizSummaryText');
+        if (sumEl) sumEl.textContent = labels.customQuizSelectedSummary(selPqs.length, totalMarks);
+        const scoreEl = container.querySelector('#printCustomScoreDisplay');
+        if (scoreEl) scoreEl.textContent = `${labels.assessmentScoreField}: ______ / ${totalMarks}`;
+      };
+
+      container.querySelectorAll('[data-select-question]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const id = cb.dataset.selectQuestion;
+          const labels = t();
+          if (cb.checked) state.selectedQuestionIds.add(id);
+          else state.selectedQuestionIds.delete(id);
+
+          const card = container.querySelector(`[data-question-card="${CSS.escape(id)}"]`);
+          if (card) {
+            card.classList.toggle('is-worksheet-selected', cb.checked);
+            card.classList.toggle('ring-2', cb.checked);
+            card.classList.toggle('ring-academic-600', cb.checked);
+          }
+          const lblSpan = container.querySelector(`[data-select-label="${CSS.escape(id)}"]`);
+          if (lblSpan) {
+            lblSpan.textContent = cb.checked ? labels.customQuizIncludedLabel : labels.customQuizIncludeLabel;
+          }
+          const lblWrap = cb.closest('label');
+          if (lblWrap) {
+            lblWrap.className = `no-print inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border cursor-pointer select-none text-xs font-semibold transition-colors ${
+              cb.checked
+                ? 'border-academic-600 bg-academic-100 text-academic-900 dark:bg-academic-900/50 dark:text-academic-100'
+                : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200'
+            }`;
+          }
+          updateCustomQuizSummaryInPlace();
+        });
+      });
+
+      const titleInput = container.querySelector('#customWorksheetTitleInput');
+      if (titleInput) {
+        titleInput.addEventListener('input', (e) => {
+          state.customWorksheetTitle = e.target.value;
+          const titleDisp = container.querySelector('#printCustomTitleDisplay');
+          if (titleDisp) titleDisp.textContent = state.customWorksheetTitle.trim() || t().customQuizDefaultTitle;
+        });
+      }
+
+      const selectAllBtn = container.querySelector('#selectAllVisibleBtn');
+      if (selectAllBtn) {
+        selectAllBtn.addEventListener('click', () => {
+          container.querySelectorAll('[data-select-question]').forEach((cb) => {
+            if (!cb.checked) {
+              cb.checked = true;
+              cb.dispatchEvent(new Event('change'));
+            }
+          });
+        });
+      }
+
+      const clearAllBtn = container.querySelector('#clearAllSelectedBtn');
+      if (clearAllBtn) {
+        clearAllBtn.addEventListener('click', () => {
+          state.selectedQuestionIds.clear();
+          container.querySelectorAll('[data-select-question]').forEach((cb) => {
+            if (cb.checked) {
+              cb.checked = false;
+              cb.dispatchEvent(new Event('change'));
+            }
+          });
+          updateCustomQuizSummaryInPlace();
+        });
+      }
+
+      const printCustomBtn = container.querySelector('#printCustomWorksheetBtn');
+      if (printCustomBtn) {
+        printCustomBtn.addEventListener('click', () => {
+          const labels = t();
+          const mod = state.modulesData[state.currentModuleId];
+          const ch = mod && mod.chapters ? mod.chapters.find((c) => c.chapterId === state.currentChapterId) : null;
+          const selCount = ch ? (ch.practiceQuestions || []).filter((q) => state.selectedQuestionIds.has(q.id)).length : 0;
+          if (selCount === 0) {
+            alert(labels.customQuizNoneAlert);
+            return;
+          }
+          document.body.classList.add('print-custom-worksheet');
+          const cleanup = () => {
+            document.body.classList.remove('print-custom-worksheet');
+            window.removeEventListener('afterprint', cleanup);
+          };
+          window.addEventListener('afterprint', cleanup);
+          window.print();
+          setTimeout(cleanup, 1500);
+        });
+      }
+
+      container.querySelectorAll('[data-toggle-hint]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.toggleHint;
+          const labels = t();
+          const nowOpen = !state.openHints.has(id);
+          if (nowOpen) state.openHints.add(id);
+          else state.openHints.delete(id);
+
+          const panel = container.querySelector(`[data-hint-panel="${CSS.escape(id)}"]`);
+          if (panel) {
+            panel.classList.toggle('hidden', !nowOpen);
+            panel.classList.toggle('block', nowOpen);
+          }
+          btn.textContent = nowOpen ? labels.hideHint : labels.showHint;
+          btn.className = `px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
+            nowOpen
+              ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200'
+              : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
+          }`;
+        });
+      });
+
+      container.querySelectorAll('[data-toggle-solution]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.toggleSolution;
+          const labels = t();
+          if (state.globalMode === 'solution') {
+            state.globalMode = 'student';
+            localStorage.setItem('ial_math_mode', 'student');
+            applyThemeAndModeClasses();
+            const activeMod = state.modulesData[state.currentModuleId];
+            if (activeMod) {
+              activeMod.chapters.forEach((c) => {
+                (c.practiceQuestions || []).forEach((q) => {
+                  if (q.id !== id) state.openSolutions.add(q.id);
+                });
+              });
+            }
+            state.openSolutions.delete(id);
+            renderChrome();
+            const panel = container.querySelector(`[data-solution-panel="${CSS.escape(id)}"]`);
+            if (panel) {
+              panel.classList.add('hidden');
+              panel.classList.remove('block');
+            }
+            btn.textContent = labels.showSolution;
+            btn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors cursor-pointer border-academic-700 bg-academic-900 text-white hover:bg-academic-800';
+            return;
+          }
+
+          const nowOpen = !state.openSolutions.has(id);
+          if (nowOpen) state.openSolutions.add(id);
+          else state.openSolutions.delete(id);
+
+          const panel = container.querySelector(`[data-solution-panel="${CSS.escape(id)}"]`);
+          if (panel) {
+            panel.classList.toggle('hidden', !nowOpen);
+            panel.classList.toggle('block', nowOpen);
+          }
+          btn.textContent = nowOpen ? labels.hideSolution : labels.showSolution;
+          btn.className = `px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
+            nowOpen
+              ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700'
+              : 'border-academic-700 bg-academic-900 text-white hover:bg-academic-800'
+          }`;
+        });
+      });
+
+      container.querySelectorAll('[data-toggle-example]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.toggleExample;
+          const labels = t();
+          const nowCollapsed = !state.collapsedWorkedExamples.has(id);
+          if (nowCollapsed) state.collapsedWorkedExamples.add(id);
+          else state.collapsedWorkedExamples.delete(id);
+
+          const body = container.querySelector(`[data-example-body="${CSS.escape(id)}"]`);
+          if (body) {
+            body.classList.toggle('hidden', nowCollapsed);
+            body.classList.toggle('block', !nowCollapsed);
+          }
+          btn.textContent = nowCollapsed ? labels.showWorkedSteps : labels.hideWorkedSteps;
+        });
+      });
+    }
+
+    function renderMainContentOnly() {
+      if (state.searchQuery.trim()) {
+        renderSearchResults();
+      } else {
+        document.getElementById('searchStatus').classList.add('hidden');
+        renderChapterView();
+      }
+    }
+
+    function renderAll() {
+      applyThemeAndModeClasses();
+      renderChrome();
+      renderSidebarLists();
+      renderMainContentOnly();
+    }
+
+    // =========================================================================
+    // MOBILE DRAWER CONTROLS
+    // =========================================================================
+    function openMobileSidebar() {
+      const sidebar = document.getElementById('sidebarNav');
+      const backdrop = document.getElementById('mobileBackdrop');
+      const toggleBtn = document.getElementById('sidebarToggleBtn');
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeMobileSidebar() {
+      const sidebar = document.getElementById('sidebarNav');
+      const backdrop = document.getElementById('mobileBackdrop');
+      const toggleBtn = document.getElementById('sidebarToggleBtn');
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    // =========================================================================
+    // FORMULA QUICK REFERENCE MODAL CONTROLS
+    // =========================================================================
+    function renderFormulaModal() {
+      const labels = t();
+      const activeModId = state.formulaModalModuleId || state.currentModuleId || 'fp2';
+      document.getElementById('formulaModalTitle').textContent = labels.formulaModalTitle;
+      document.getElementById('formulaModalSubtitle').textContent = labels.formulaModalSubtitle;
+      document.getElementById('closeFormulaModalBtn').textContent = labels.closeFormulaBtn;
+
+      const tabsEl = document.getElementById('formulaModalTabs');
+      tabsEl.innerHTML = MODULE_REGISTRY.map((reg) => {
+        const isActive = reg.id === activeModId;
+        const label = state.lang === 'zh' ? reg.nameZh : reg.nameEn;
+        return `
+          <button
+            type="button"
+            data-formula-tab="${escapeHtml(reg.id)}"
+            class="px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+              isActive
+                ? 'bg-academic-900 text-white border-academic-900'
+                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:border-academic-600'
+            }"
+          >
+            ${escapeHtml(label)}
+          </button>
+        `;
+      }).join('');
+
+      tabsEl.querySelectorAll('[data-formula-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.formulaModalModuleId = btn.dataset.formulaTab;
+          renderFormulaModal();
+        });
+      });
+
+      const bodyEl = document.getElementById('formulaModalBody');
+      const items = FORMULA_BOOKLET[activeModId] || [];
+      bodyEl.innerHTML = items.map((item) => `
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4">
+          <h3 class="text-sm font-bold text-academic-900 dark:text-academic-200 mb-2">
+            ${escapeHtml(state.lang === 'zh' ? `${item.titleZh}（${item.titleEn}）` : item.titleEn)}
+          </h3>
+          <div class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+            ${formatMathText(item.body)}
+          </div>
+        </div>
+      `).join('');
+
+      renderMathInContainer(bodyEl);
+    }
+
+    function openFormulaModal() {
+      state.formulaModalModuleId = state.currentModuleId || 'fp2';
+      const modal = document.getElementById('formulaModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderFormulaModal();
+    }
+
+    function closeFormulaModal() {
+      const modal = document.getElementById('formulaModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // EVENT BINDINGS & BOOTSTRAP
+    // =========================================================================
+    document.getElementById('sidebarToggleBtn').addEventListener('click', openMobileSidebar);
+    document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileSidebar);
+    document.getElementById('mobileBackdrop').addEventListener('click', closeMobileSidebar);
+
+    document.getElementById('desktopSidebarToggleBtn').addEventListener('click', () => {
+      state.sidebarCollapsed = !state.sidebarCollapsed;
+      localStorage.setItem('ial_math_sidebar_collapsed', String(state.sidebarCollapsed));
+      applyThemeAndModeClasses();
+      renderChrome();
+    });
+
+    document.getElementById('formulaFloatingBtn').addEventListener('click', openFormulaModal);
+    document.getElementById('closeFormulaModalBtn').addEventListener('click', closeFormulaModal);
+    document.getElementById('formulaModal').addEventListener('click', (e) => {
+      if (e.target.id === 'formulaModal') closeFormulaModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeFormulaModal();
+    });
+
+    // Back-to-Top Floating Button & Browser Hash Navigation
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      window.addEventListener('scroll', () => {
+        const show = window.scrollY > 380;
+        backToTopBtn.classList.toggle('hidden', !show);
+        backToTopBtn.classList.toggle('inline-flex', show);
+      }, { passive: true });
+    }
+
+    window.addEventListener('hashchange', () => {
+      if (applyHashRouteIfValid()) {
+        state.difficultyFilter = 'All';
+        state.selectedQuestionIds.clear();
+        state.searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('globalModeBtn').addEventListener('click', () => {
+      state.globalMode = state.globalMode === 'student' ? 'solution' : 'student';
+      localStorage.setItem('ial_math_mode', state.globalMode);
+      if (state.globalMode === 'student') {
+        state.openSolutions.clear();
+      }
+      renderAll();
+    });
+
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      state.lang = state.lang === 'zh' ? 'en' : 'zh';
+      localStorage.setItem('ial_math_lang', state.lang);
+      renderAll();
+    });
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('ial_math_theme', state.theme);
+      renderAll();
+    });
+
+    document.getElementById('exportPdfBtn').addEventListener('click', () => {
+      window.print();
+    });
+
+    let searchDebounceTimer = null;
+    document.getElementById('searchInput').addEventListener('input', (event) => {
+      const val = event.target.value;
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        state.searchQuery = val;
+        renderSidebarLists();
+        renderMainContentOnly();
+      }, 160);
+    });
+
+    // Register Service Worker for offline PWA support
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Initialize application
+    applyThemeAndModeClasses();
+    renderChrome();
+    loadAllModules();
+  </script>
+</body>
+</html>
