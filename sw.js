@@ -1,10 +1,12 @@
-const CACHE_NAME = 'edexcel-ial-math-notes-v5';
+const CACHE_NAME = 'edexcel-ial-math-notes-v6';
 
 const APP_SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg',
+  './apple-touch-icon.png',
+  './icon-192.png',
+  './icon-512.png',
   './brand-logo.jpg',
   './data/fp2.json',
   './data/fp3.json',

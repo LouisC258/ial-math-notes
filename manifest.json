@@ -1,19 +1,31 @@
 {
-  "name": "Edexcel International Advanced Level Mathematics Interactive Notes and Question Bank",
-  "short_name": "Edexcel Mathematics Notes",
-  "description": "Interactive Mathematics study notes, worked examples, and active recall question bank covering Further Pure Mathematics 2, Further Pure Mathematics 3, Mechanics 2, and Decision Mathematics 1.",
+  "name": "Edexcel International Advanced Level Mathematics — Built by Louis Chu",
+  "short_name": "Louis Chu Maths",
+  "description": "Interactive Mathematics study notes, worked examples, and active recall question bank covering Further Pure Mathematics 2, Further Pure Mathematics 3, Mechanics 2, and Decision Mathematics 1. Built by Louis Chu — Your Professional Maths & Science Coach.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f8fafc",
+  "background_color": "#ffffff",
   "theme_color": "#1e3a8a",
   "categories": ["education", "books", "productivity"],
   "icons": [
     {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
