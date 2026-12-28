@@ -445,7 +445,11 @@
           <span id="sidebarToggleLabel">Open Navigation Menu</span>
         </button>
 
-        <div class="flex items-center gap-2.5 min-w-0">
+        <button
+          id="brandHomeLink"
+          type="button"
+          class="flex items-center gap-2.5 min-w-0 text-left cursor-pointer hover:opacity-90 transition-opacity"
+        >
           <img
             src="./brand-logo.jpg"
             alt="Louis Chu — Your Professional Maths and Science Coach"
@@ -459,11 +463,18 @@
               Built by Louis Chu — Your Professional Maths &amp; Science Coach
             </p>
           </div>
-        </div>
+        </button>
       </div>
 
-      <!-- Global Controls: Sidebar Collapse, Mode, Language, Theme -->
+      <!-- Global Controls: Home, Sidebar Collapse, Mode, Language, Theme -->
       <div class="flex flex-wrap items-center gap-2">
+        <!-- Home Dashboard Button -->
+        <button
+          id="homeNavBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors cursor-pointer"
+        ></button>
+
         <!-- Desktop / iPad Landscape Full-Width Sidebar Toggle -->
         <button
           id="desktopSidebarToggleBtn"
@@ -682,6 +693,15 @@
         searchMatchesCapped: (shown, total) => `共找到 ${total} 項相關內容（目前顯示前 ${shown} 項，建議輸入更具體關鍵字縮小範圍）`,
         openMenu: '開啟導航選單',
         closeMenu: '關閉選單',
+        homeNavLabel: '返回主頁',
+        homeHeroTitle: 'ProMath - Louis Chu 互動數學筆記與題庫',
+        homeHeroDesc: '專為 Pearson Edexcel International Advanced Level 學生打造的四科全大綱互動筆記與主動回憶操練系統，每題均附完整 Edexcel 評分標準與原生 Word 講義下載。',
+        homeStartModule: '進入此單元第 1 章',
+        homeStatsModules: '4 個官方單元',
+        homeStatsChapters: (n) => `${n} 個完整章節`,
+        homeStatsQuestions: (n) => `${n} 條驗算題目`,
+        homeStatsWord: '62 份 Word 講義',
+        homeChaptersQuickPick: '點選任意章節立即開始操練',
         collapseSidebarDesktop: '收合左側目錄（全寬教學模式）',
         expandSidebarDesktop: '展開左側目錄',
         openFormulaBtn: '開啟常用公式速查表',
@@ -780,6 +800,15 @@
         searchMatchesCapped: (shown, total) => `Found ${total} matching items (showing first ${shown}; enter a more specific keyword to narrow results)`,
         openMenu: 'Open Navigation Menu',
         closeMenu: 'Close Menu',
+        homeNavLabel: 'Home Dashboard',
+        homeHeroTitle: 'ProMath - Louis Chu Interactive Notes and Question Bank',
+        homeHeroDesc: 'Complete Pearson Edexcel International Advanced Level study notes and Active Recall question bank across four modules, featuring full Edexcel mark schemes, custom PDF worksheets, and native Word exports.',
+        homeStartModule: 'Open Chapter 1 of Module',
+        homeStatsModules: '4 Official Modules',
+        homeStatsChapters: (n) => `${n} Complete Chapters`,
+        homeStatsQuestions: (n) => `${n} Verified Questions`,
+        homeStatsWord: '62 Word Worksheets',
+        homeChaptersQuickPick: 'Select Any Chapter to Start Practising',
         collapseSidebarDesktop: 'Collapse Navigation Sidebar (Full-Width Mode)',
         expandSidebarDesktop: 'Expand Navigation Sidebar',
         openFormulaBtn: 'Open Formula Quick Reference',
@@ -989,6 +1018,7 @@
       theme: localStorage.getItem('ial_math_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
       globalMode: localStorage.getItem('ial_math_mode') || 'student', // 'student' | 'solution'
       sidebarCollapsed: localStorage.getItem('ial_math_sidebar_collapsed') === 'true',
+      currentView: 'home', // 'home' | 'chapter'
       currentModuleId: localStorage.getItem('ial_math_module') || 'fp2',
       currentChapterId: null,
       difficultyFilter: 'All', // 'All' | 'Foundation' | 'Standard' | 'Challenging'
@@ -1200,11 +1230,15 @@
     // =========================================================================
     function applyHashRouteIfValid() {
       const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
-      if (!rawHash) return false;
+      if (!rawHash || rawHash === 'home') {
+        state.currentView = 'home';
+        return true;
+      }
       const parts = rawHash.split('/').filter(Boolean);
       const hashMod = parts[0];
       const hashCh = parts[1];
       if (hashMod && state.modulesData[hashMod]) {
+        state.currentView = 'chapter';
         state.currentModuleId = hashMod;
         localStorage.setItem('ial_math_module', hashMod);
         const mod = state.modulesData[hashMod];
@@ -1216,11 +1250,24 @@
     }
 
     function syncUrlHash() {
-      if (!state.currentModuleId || !state.currentChapterId) return;
-      const targetHash = `#${state.currentModuleId}/${state.currentChapterId}`;
+      const targetHash = state.currentView === 'home'
+        ? '#home'
+        : (state.currentModuleId && state.currentChapterId ? `#${state.currentModuleId}/${state.currentChapterId}` : '#home');
       if (window.location.hash !== targetHash && window.history && typeof window.history.replaceState === 'function') {
         window.history.replaceState(null, '', targetHash);
       }
+    }
+
+    function navigateHome() {
+      state.currentView = 'home';
+      state.searchQuery = '';
+      state.difficultyFilter = 'All';
+      state.selectedQuestionIds.clear();
+      document.getElementById('searchInput').value = '';
+      syncUrlHash();
+      closeMobileSidebar();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     async function loadAllModules() {
@@ -1295,6 +1342,18 @@
         globalModeBtn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-academic-700 bg-academic-50 dark:bg-academic-900/40 text-academic-900 dark:text-academic-100 hover:bg-academic-100 dark:hover:bg-academic-900/70 transition-colors cursor-pointer';
       }
 
+      // Home Navigation Button
+      const homeNavBtn = document.getElementById('homeNavBtn');
+      if (homeNavBtn) {
+        homeNavBtn.textContent = labels.homeNavLabel;
+        const onHome = state.currentView === 'home' && !state.searchQuery.trim();
+        homeNavBtn.className = `inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
+          onHome
+            ? 'bg-academic-900 text-white border-academic-900'
+            : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
+        }`;
+      }
+
       // Language, Theme, Desktop Sidebar, and Floating Formula Button
       const desktopSidebarBtn = document.getElementById('desktopSidebarToggleBtn');
       if (desktopSidebarBtn) {
@@ -1330,7 +1389,7 @@
 
       moduleListEl.innerHTML = MODULE_REGISTRY.map((reg) => {
         const modData = state.modulesData[reg.id];
-        const isActive = reg.id === state.currentModuleId && !state.searchQuery.trim();
+        const isActive = state.currentView === 'chapter' && reg.id === state.currentModuleId && !state.searchQuery.trim();
         const displayName = modData
           ? (state.lang === 'zh' ? `${modData.moduleNameZh}（${modData.moduleNameEn}）` : modData.moduleNameEn)
           : (state.lang === 'zh' ? reg.nameZh : reg.nameEn);
@@ -1364,7 +1423,7 @@
       }
 
       chapterListEl.innerHTML = activeModule.chapters.map((ch) => {
-        const isActive = ch.chapterId === state.currentChapterId && !state.searchQuery.trim();
+        const isActive = state.currentView === 'chapter' && ch.chapterId === state.currentChapterId && !state.searchQuery.trim();
         const chTitle = state.lang === 'zh'
           ? `${labels.chapterPrefix(ch.chapterNumber)}：${ch.titleZh}（${ch.titleEn}）`
           : `${labels.chapterPrefix(ch.chapterNumber)}: ${ch.titleEn}`;
@@ -1393,6 +1452,7 @@
       moduleListEl.querySelectorAll('.module-nav-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const newId = btn.dataset.moduleId;
+          state.currentView = 'chapter';
           state.currentModuleId = newId;
           localStorage.setItem('ial_math_module', newId);
           state.difficultyFilter = 'All';
@@ -1410,6 +1470,7 @@
 
       chapterListEl.querySelectorAll('.chapter-nav-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
+          state.currentView = 'chapter';
           state.currentChapterId = btn.dataset.chapterId;
           state.difficultyFilter = 'All';
           state.selectedQuestionIds.clear();
@@ -2038,9 +2099,11 @@
       document.getElementById('clearSearchBtn').addEventListener('click', clearSearch);
       container.querySelectorAll('.jump-chapter-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
+          state.currentView = 'chapter';
           state.currentModuleId = btn.dataset.jumpModule;
           state.currentChapterId = btn.dataset.jumpChapter;
           localStorage.setItem('ial_math_module', state.currentModuleId);
+          syncUrlHash();
           clearSearch();
         });
       });
@@ -2290,9 +2353,134 @@
       });
     }
 
+    function renderHomeView() {
+      const container = document.getElementById('contentContainer');
+      const labels = t();
+      const loadedMods = MODULE_REGISTRY.map((reg) => ({ reg, data: state.modulesData[reg.id] })).filter((m) => m.data);
+      const totalChapters = loadedMods.reduce((s, m) => s + (m.data.chapters ? m.data.chapters.length : 0), 0);
+      const totalQuestions = loadedMods.reduce(
+        (s, m) => s + (m.data.chapters || []).reduce((cs, c) => cs + (c.workedExamples ? c.workedExamples.length : 0) + (c.practiceQuestions ? c.practiceQuestions.length : 0), 0),
+        0
+      );
+
+      const moduleCardsHtml = loadedMods.map(({ reg, data }) => {
+        const modTitle = state.lang === 'zh' ? `${data.moduleNameZh}（${data.moduleNameEn}）` : data.moduleNameEn;
+        const chs = data.chapters || [];
+        const weTotal = chs.reduce((s, c) => s + (c.workedExamples ? c.workedExamples.length : 0), 0);
+        const pqTotal = chs.reduce((s, c) => s + (c.practiceQuestions ? c.practiceQuestions.length : 0), 0);
+
+        const chapterPillsHtml = chs.map((ch) => {
+          const chLabel = state.lang === 'zh'
+            ? `${labels.chapterPrefix(ch.chapterNumber)}：${ch.titleZh}`
+            : `${labels.chapterPrefix(ch.chapterNumber)}: ${ch.titleEn}`;
+          return `
+            <button
+              type="button"
+              data-home-module="${escapeHtml(reg.id)}"
+              data-home-chapter="${escapeHtml(ch.chapterId)}"
+              class="home-jump-btn text-left px-3 py-2 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 hover:border-academic-600 hover:bg-academic-50 dark:hover:bg-academic-900/40 transition-colors cursor-pointer"
+            >
+              ${escapeHtml(chLabel)}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 shadow-sm p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <h3 class="text-lg font-bold text-academic-900 dark:text-academic-200 leading-snug">${escapeHtml(modTitle)}</h3>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-academic-50 dark:bg-academic-900/40 text-academic-900 dark:text-academic-200 border border-academic-200 dark:border-academic-800">
+                  ${state.lang === 'zh' ? `${chs.length} 章・${weTotal} 例題・${pqTotal} 練習` : `${chs.length} Chapters · ${weTotal} Examples · ${pqTotal} Questions`}
+                </span>
+              </div>
+              <div class="mt-3 text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">${escapeHtml(labels.homeChaptersQuickPick)}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${chapterPillsHtml}
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                data-home-module="${escapeHtml(reg.id)}"
+                data-home-chapter="${escapeHtml(chs[0] ? chs[0].chapterId : '')}"
+                class="home-jump-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-academic-900 hover:bg-academic-800 text-white transition-colors cursor-pointer"
+              >
+                ${escapeHtml(labels.homeStartModule)}
+              </button>
+              <a
+                href="./exports/student/${escapeHtml(reg.id)}_student.docx"
+                download="${escapeHtml(reg.id)}_student.docx"
+                class="px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700"
+              >
+                ${escapeHtml(labels.exportDocxStudent)}
+              </a>
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <!-- Brand Hero Banner -->
+        <section class="rounded-3xl border border-academic-200 dark:border-academic-800 bg-gradient-to-br from-white via-academic-50/60 to-white dark:from-slate-900 dark:via-academic-900/20 dark:to-slate-900 p-6 sm:p-8 shadow-sm mb-8">
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+            <img
+              src="./brand-logo.jpg"
+              alt="Louis Chu — Your Professional Maths and Science Coach"
+              class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover bg-white border-2 border-academic-900/20 dark:border-academic-500/40 shadow-md shrink-0"
+            />
+            <div class="text-center sm:text-left min-w-0">
+              <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-academic-900 text-white mb-2.5">
+                Pearson Edexcel International Advanced Level Mathematics
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+                ${escapeHtml(labels.homeHeroTitle)}
+              </h2>
+              <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                ${escapeHtml(labels.homeHeroDesc)}
+              </p>
+              <div class="mt-4 flex flex-wrap justify-center sm:justify-start gap-2">
+                <span class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-academic-900 dark:text-academic-200">${escapeHtml(labels.homeStatsModules)}</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-academic-900 dark:text-academic-200">${escapeHtml(labels.homeStatsChapters(totalChapters))}</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-emerald-800 dark:text-emerald-300">${escapeHtml(labels.homeStatsQuestions(totalQuestions))}</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-purple-800 dark:text-purple-300">${escapeHtml(labels.homeStatsWord)}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Four Module Cards -->
+        <div class="grid grid-cols-1 gap-6">
+          ${moduleCardsHtml}
+        </div>
+
+        <!-- Home Footer -->
+        <footer class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          ${labels.brandFooterHtml}
+        </footer>
+      `;
+
+      container.querySelectorAll('.home-jump-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.currentView = 'chapter';
+          state.currentModuleId = btn.dataset.homeModule;
+          state.currentChapterId = btn.dataset.homeChapter;
+          state.difficultyFilter = 'All';
+          state.selectedQuestionIds.clear();
+          localStorage.setItem('ial_math_module', state.currentModuleId);
+          syncUrlHash();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
     function renderMainContentOnly() {
       if (state.searchQuery.trim()) {
         renderSearchResults();
+      } else if (state.currentView === 'home') {
+        document.getElementById('searchStatus').classList.add('hidden');
+        renderHomeView();
       } else {
         document.getElementById('searchStatus').classList.add('hidden');
         renderChapterView();
@@ -2399,6 +2587,8 @@
     document.getElementById('sidebarToggleBtn').addEventListener('click', openMobileSidebar);
     document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileSidebar);
     document.getElementById('mobileBackdrop').addEventListener('click', closeMobileSidebar);
+    document.getElementById('homeNavBtn').addEventListener('click', navigateHome);
+    document.getElementById('brandHomeLink').addEventListener('click', navigateHome);
 
     document.getElementById('desktopSidebarToggleBtn').addEventListener('click', () => {
       state.sidebarCollapsed = !state.sidebarCollapsed;
